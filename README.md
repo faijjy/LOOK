@@ -4,12 +4,26 @@ Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Pr
 
 > Open LOOK and understand crypto in about **60 seconds**.
 
+## Live
+
+- **Production:** https://look-henna.vercel.app
+- **GitHub:** https://github.com/faijjy/LOOK
+- **Vercel project:** https://vercel.com/faizan-d674/look
+
+Push to `main` redeploys automatically once the [Vercel GitHub App](https://github.com/apps/vercel) is installed on the repo.
+
 ## Quick start
 
 Open `index.html` in a browser (or serve the folder):
 
 ```bash
 npx serve .
+```
+
+Or deploy:
+
+```bash
+npx vercel --prod
 ```
 
 ## What's included (Phase 1 prototype)

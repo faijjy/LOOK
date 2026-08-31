@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News — LOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-banner"><strong>DEMO DATA</strong> — Summaries are illustrative ≤70-word originals with sample attribution.</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">LOOK<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="news.html" class="active">News</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="events.html">Events</a>
+        <a href="community.html">Community</a>
+        <a href="learn.html">Learn</a>
+        <a href="ai.html">AI</a>
+        <a href="india.html">India</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-hero">
+      <h1>Crypto intelligence</h1>
+      <p>Original ≤70-word summaries from permitted sources — with attribution, sentiment, related coins and why it matters.</p>
+    </div>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="filters">
+          <button class="filter-chip active" type="button">All</button>
+          <button class="filter-chip" type="button">BTC</button>
+          <button class="filter-chip" type="button">ETH</button>
+          <button class="filter-chip" type="button">DeFi</button>
+          <button class="filter-chip" type="button">Regulation</button>
+          <button class="filter-chip" type="button">India</button>
+          <button class="filter-chip" type="button">ETF</button>
+        </div>
+        <div class="news-stack">
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-bullish">Bullish</span>
+              <span class="coin-chip">BTC</span>
+              <span>Sample Source · 2h ago</span>
+            </div>
+            <h3>Spot Bitcoin ETFs record strongest weekly inflows since March</h3>
+            <p class="news-summary">U.S. spot Bitcoin ETFs reportedly saw elevated weekly net inflows, with several products attracting fresh capital amid steadier institutional demand. Analysts noted improving liquidity after volatility cooled. Flows remain sensitive to rates; this summary reflects reported fund data, not a forecast of continued buying.</p>
+            <div class="why-matters"><strong>Why it matters</strong>ETF demand can support BTC liquidity, but inflows can reverse with macro shifts.</div>
+            <div class="news-actions">
+              <a class="btn btn-ghost" href="#">Read original →</a>
+              <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+            </div>
+          </article>
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-neutral">Neutral</span>
+              <span class="coin-chip">ETH</span>
+              <span>Sample Source · 5h ago</span>
+            </div>
+            <h3>Ethereum Layer-2 activity rises as fee competition intensifies</h3>
+            <p class="news-summary">Several Ethereum Layer-2 networks reported higher transaction counts as users sought lower fees. Competition among rollups appears to shift some DeFi volume off mainnet. Impact on ETH is mixed: ecosystem growth versus near-term mainnet fee revenue.</p>
+            <div class="why-matters"><strong>Why it matters</strong>L2 growth shapes where users trade and build across the Ethereum stack.</div>
+            <div class="news-actions">
+              <a class="btn btn-ghost" href="#">Read original →</a>
+              <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+            </div>
+          </article>
+          <article class="card news-card">
+            <div class="news-meta">
+              <span class="badge badge-bearish">Bearish</span>
+              <span class="coin-chip">SOL</span>
+              <span>Sample Source · 9h ago</span>
+            </div>
+            <h3>Memecoin volumes cool on Solana after multi-week surge</h3>
+            <p class="news-summary">Trading volumes in speculative Solana memecoins eased after a strong multi-week run, according to sample market commentary. Spot SOL held up better than the long tail of tokens. Softer speculative flow does not by itself imply a structural shift in the Solana ecosystem.</p>
+            <div class="why-matters"><strong>Why it matters</strong>Speculative volume swings can move short-term sentiment without changing fundamentals.</div>
+            <div class="news-actions">
+              <a class="btn btn-ghost" href="#">Read original →</a>
+              <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">LOOK is an information platform. Summaries are original and ≤70 words; always read the original source. Not financial advice. Demo data until live providers are connected.</p>
+      <div class="footer-bottom"><span>© 2026 LOOK · Crypto at a glance</span></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

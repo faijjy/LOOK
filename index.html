@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOK — Crypto at a glance</title>
+  <meta name="description" content="Understand what's happening across the crypto market in about 60 seconds — news, prices, events, sentiment and market intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>DEMO DATA</strong> — Market figures and examples are prototype samples until live providers are connected.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">LOOK<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="news.html">News</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="events.html">Events</a>
+        <a href="community.html">Community</a>
+        <a href="learn.html">Learn</a>
+        <a href="ai.html">AI</a>
+        <a href="india.html">India</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Search" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Watchlist" title="Watchlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Notifications" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <a href="portfolio.html" class="btn btn-primary"><span class="btn-label">Sign in</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Crypto Intelligence</span>
+        <h1><span class="brand">LOOK</span> — Crypto at a glance</h1>
+        <p class="hero-sub">Understand what's happening across the crypto market — from news and prices to events, sentiment and market intelligence.</p>
+      </div>
+    </section>
+
+    <!-- Market overview -->
+    <section class="section" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="overview-heading">Market overview <span class="demo-tag">Demo</span></h2>
+          <span class="link-more" style="color:var(--text-secondary);font-size:12px;">Updated just now · Delayed label applies in live mode</span>
+        </div>
+        <div class="overview-grid">
+          <article class="card stat-card">
+            <div class="stat-label">Total market cap</div>
+            <div class="stat-value">$2.41T</div>
+            <div class="stat-change up">▲ 1.8% (24H)</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">24H volume</div>
+            <div class="stat-value">$98.4B</div>
+            <div class="stat-change down">▼ 4.2%</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">BTC dominance</div>
+            <div class="stat-value">54.2%</div>
+            <div class="stat-change flat">— 0.1%</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">Fear &amp; Greed</div>
+            <div class="stat-value">62</div>
+            <div class="stat-change up">Greed</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">Market sentiment</div>
+            <div class="stat-value" style="color:var(--positive)">Bullish</div>
+            <div class="stat-change flat">Indicator · not advice</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Major assets -->
+    <section class="section" aria-labelledby="assets-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="assets-heading">Major assets</h2>
+          <a class="link-more" href="markets.html">View markets →</a>
+        </div>
+        <div class="asset-grid">
+          <a href="markets.html" class="card asset-card">
+            <div class="asset-top">
+              <div class="asset-icon btc">₿</div>
+              <div>
+                <div class="asset-name">Bitcoin</div>
+                <div class="asset-sym">BTC</div>
+              </div>
+            </div>
+            <div class="asset-price">$67,842</div>
+            <div class="asset-meta">
+              <span class="up">▲ 2.4%</span>
+              <span>Vol $28.1B</span>
+            </div>
+          </a>
+          <a href="markets.html" class="card asset-card">
+            <div class="asset-top">
+              <div class="asset-icon eth">Ξ</div>
+              <div>
+                <div class="asset-name">Ethereum</div>
+                <div class="asset-sym">ETH</div>
+              </div>
+            </div>
+            <div class="asset-price">$3,412</div>
+            <div class="asset-meta">
+              <span class="up">▲ 1.6%</span>
+              <span>Vol $12.4B</span>
+            </div>
+          </a>
+          <a href="markets.html" class="card asset-card">
+            <div class="asset-top">
+              <div class="asset-icon sol">S</div>
+              <div>
+                <div class="asset-name">Solana</div>
+                <div class="asset-sym">SOL</div>
+              </div>
+            </div>
+            <div class="asset-price">$148.20</div>
+            <div class="asset-meta">
+              <span class="up">▲ 5.1%</span>
+              <span>Vol $3.8B</span>
+            </div>
+          </a>
+          <a href="markets.html" class="card asset-card">
+            <div class="asset-top">
+              <div class="asset-icon xrp">✕</div>
+              <div>
+                <div class="asset-name">XRP</div>
+                <div class="asset-sym">XRP</div>
+              </div>
+            </div>
+            <div class="asset-price">$0.62</div>
+            <div class="asset-meta">
+              <span class="down">▼ 1.2%</span>
+              <span>Vol $1.9B</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market movers -->
+    <section class="section" aria-labelledby="movers-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="movers-heading">Market movers <span class="demo-tag">Demo</span></h2>
+          <a class="link-more" href="markets.html">Full list →</a>
+        </div>
+        <div class="movers-grid">
+          <div class="card">
+            <div class="mover-list">
+              <h3>Top gainers</h3>
+              <a class="mover-row" href="markets.html"><span class="sym">RENDER</span><span class="pct up">+18.4%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">INJ</span><span class="pct up">+12.1%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">FET</span><span class="pct up">+9.7%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">NEAR</span><span class="pct up">+7.3%</span></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="mover-list">
+              <h3>Top losers</h3>
+              <a class="mover-row" href="markets.html"><span class="sym">WIF</span><span class="pct down">−11.2%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">PEPE</span><span class="pct down">−8.6%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">DOGE</span><span class="pct down">−4.9%</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">BONK</span><span class="pct down">−4.1%</span></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="mover-list">
+              <h3>Trending</h3>
+              <a class="mover-row" href="markets.html"><span class="sym">BTC</span><span class="pct flat">Most watched</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">SOL</span><span class="pct flat">Volume surge</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">ETH</span><span class="pct flat">Most news</span></a>
+              <a class="mover-row" href="markets.html"><span class="sym">TON</span><span class="pct flat">Most searched</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intelligence + Why moving + Sentiment -->
+    <section class="section" aria-labelledby="intel-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="intel-heading">Crypto intelligence <span class="demo-tag">Demo</span></h2>
+          <a class="link-more" href="news.html">All news →</a>
+        </div>
+        <div class="intel-layout">
+          <div class="news-stack">
+            <article class="card news-card">
+              <div class="news-meta">
+                <span class="badge badge-bullish">Bullish</span>
+                <span class="coin-chip">BTC</span>
+                <span class="coin-chip">ETF</span>
+                <span>CoinDesk · 2h ago</span>
+              </div>
+              <h3>Spot Bitcoin ETFs record strongest weekly inflows since March</h3>
+              <p class="news-summary">U.S. spot Bitcoin ETFs reportedly saw elevated weekly net inflows, with several products attracting fresh capital amid steadier institutional demand. Analysts noted improving liquidity and renewed interest after recent volatility cooled. Flows remain sensitive to rates and risk sentiment; the story is based on reported fund data, not a guarantee of continued buying.</p>
+              <div class="why-matters">
+                <strong>Why it matters</strong>
+                Sustained ETF demand can support BTC liquidity and price discovery, though inflows can reverse quickly with macro shifts.
+              </div>
+              <div class="news-actions">
+                <a class="btn btn-ghost" href="news.html">Read original →</a>
+                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+              </div>
+            </article>
+
+            <article class="card news-card">
+              <div class="news-meta">
+                <span class="badge badge-neutral">Neutral</span>
+                <span class="coin-chip">ETH</span>
+                <span class="coin-chip">L2</span>
+                <span>The Block · 5h ago</span>
+              </div>
+              <h3>Ethereum Layer-2 activity rises as fee competition intensifies</h3>
+              <p class="news-summary">Several Ethereum Layer-2 networks reported higher transaction counts this week as users sought lower fees. Competition among rollups appears to be pressuring fee markets and shifting some DeFi volume off mainnet. Impact on ETH itself is mixed: more L2 usage can support ecosystem growth while reducing near-term mainnet fee revenue.</p>
+              <div class="why-matters">
+                <strong>Why it matters</strong>
+                L2 growth shapes where users trade and build — useful context for ETH and related ecosystem tokens.
+              </div>
+              <div class="news-actions">
+                <a class="btn btn-ghost" href="news.html">Read original →</a>
+                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+              </div>
+            </article>
+
+            <article class="card news-card">
+              <div class="news-meta">
+                <span class="badge badge-bearish">Bearish</span>
+                <span class="coin-chip">REG</span>
+                <span class="coin-chip">INDIA</span>
+                <span>LOOK India · 8h ago</span>
+              </div>
+              <h3>India tax and compliance chatter weighs on local trading sentiment</h3>
+              <p class="news-summary">Market commentary in India focused on ongoing tax treatment and exchange compliance expectations. Traders described cautious positioning ahead of any fresh regulatory clarity. This is a sentiment read from public discussion and secondary reporting — not an official policy change announcement.</p>
+              <div class="why-matters">
+                <strong>Why it matters</strong>
+                Local regulation and tax rules can affect INR liquidity, exchange volumes and retail participation on LOOK India.
+              </div>
+              <div class="news-actions">
+                <a class="btn btn-ghost" href="india.html">LOOK India →</a>
+                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="side-stack">
+            <div class="card side-card">
+              <h3>Why is Bitcoin moving?</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.85rem;">Possible drivers — market appears to be reacting to a mix of flows and macro cues.</p>
+              <div class="driver-list">
+                <div class="driver">
+                  <div class="driver-label">ETF flows</div>
+                  Reported weekly inflows into spot BTC ETFs may be supporting risk appetite.
+                </div>
+                <div class="driver">
+                  <div class="driver-label">Macro</div>
+                  Softer yields and steadier equity risk appetite often correlate with crypto bids.
+                </div>
+                <div class="driver">
+                  <div class="driver-label">Volume</div>
+                  Spot and derivatives volume picked up during the Asian session.
+                </div>
+                <div class="driver">
+                  <div class="driver-label">News</div>
+                  Institutional and ETF headlines dominated coverage in the last 24 hours.
+                </div>
+              </div>
+              <p class="caution">Interpretation only. A single factor rarely explains price action with certainty.</p>
+            </div>
+
+            <div class="card side-card">
+              <h3>Market sentiment</h3>
+              <div class="sentiment-score up">62</div>
+              <div style="font-size:13px;font-weight:600;color:var(--positive);margin-bottom:0.25rem;">Mildly bullish</div>
+              <div class="sentiment-meter">
+                <div class="sentiment-bar"><div class="sentiment-needle" style="left:62%"></div></div>
+                <div class="sentiment-labels"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
+              </div>
+              <div class="sentiment-factors">
+                <div class="factor"><span>Price action</span><span class="up">Positive</span></div>
+                <div class="factor"><span>News sentiment</span><span class="up">Constructive</span></div>
+                <div class="factor"><span>Fear &amp; Greed</span><span>62 · Greed</span></div>
+                <div class="factor"><span>ETF flows</span><span class="up">Inflows</span></div>
+                <div class="factor"><span>Social</span><span class="flat">Mixed</span></div>
+              </div>
+              <p class="caution">Sentiment is an indicator, not financial advice.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="section" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="events-heading">Upcoming events <span class="demo-tag">Demo</span></h2>
+          <a class="link-more" href="events.html">All events →</a>
+        </div>
+        <div class="events-grid">
+          <article class="card event-card">
+            <span class="event-cat">Token unlock</span>
+            <div class="event-date">Sep 4 · 14:00 UTC</div>
+            <h3>Arbitrum team unlock window</h3>
+            <p class="event-desc">Scheduled vesting release — watch for circulating supply impact around the window.</p>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">Conference</span>
+            <div class="event-date">Sep 12–14 · Singapore</div>
+            <h3>TOKEN2049 Singapore</h3>
+            <p class="event-desc">Major Asia crypto conference — listings, product launches and founder panels often cluster here.</p>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">India · Meetup</span>
+            <div class="event-date">Sep 8 · Bengaluru</div>
+            <h3>Web3 builders meetup — Bengaluru</h3>
+            <p class="event-desc">Community event covering startups, regulation talk and local founder updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Whale activity -->
+    <section class="section" aria-labelledby="whales-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="whales-heading">Whale activity <span class="demo-tag">Demo</span></h2>
+        </div>
+        <div class="card whale-table-wrap">
+          <table class="whale-table">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Amount</th>
+                <th>Est. value</th>
+                <th>From → To</th>
+                <th>Time</th>
+                <th>Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BTC</strong></td>
+                <td>1,250 BTC</td>
+                <td>~$84.8M</td>
+                <td>Unknown → Exchange</td>
+                <td>41m ago</td>
+                <td class="interp">Possible deposit for selling or custody — intent unknown.</td>
+              </tr>
+              <tr>
+                <td><strong>ETH</strong></td>
+                <td>22,400 ETH</td>
+                <td>~$76.4M</td>
+                <td>Exchange → Unknown</td>
+                <td>2h ago</td>
+                <td class="interp">Withdrawal may suggest cold storage; not proof of accumulation.</td>
+              </tr>
+              <tr>
+                <td><strong>USDT</strong></td>
+                <td>50M USDT</td>
+                <td>~$50.0M</td>
+                <td>Treasury → Exchange</td>
+                <td>3h ago</td>
+                <td class="interp">Stablecoin move often precedes liquidity events — direction unclear.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caution" style="padding:0.75rem 0.75rem 0.25rem;">Do not treat a whale transfer as automatically bullish or bearish. A transaction alone does not prove intent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio preview -->
+    <section class="section" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="portfolio-heading">Portfolio preview <span class="demo-tag">Demo</span></h2>
+          <a class="link-more" href="portfolio.html">Open portfolio →</a>
+        </div>
+        <div class="portfolio-layout">
+          <div class="card pf-summary">
+            <div>
+              <div class="stat-label">Long Term · Total value</div>
+              <div class="pf-value">$24,680</div>
+              <div class="pf-change up">▲ $412 (1.7%) today</div>
+            </div>
+            <div class="pf-stats">
+              <div class="pf-stat">
+                <div class="lbl">24H</div>
+                <div class="val up">+1.7%</div>
+              </div>
+              <div class="pf-stat">
+                <div class="lbl">7D</div>
+                <div class="val up">+4.2%</div>
+              </div>
+              <div class="pf-stat">
+                <div class="lbl">30D</div>
+                <div class="val down">−2.1%</div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--text-secondary);">LOOK never asks for seed phrases or private keys. Manual tracking only in MVP.</p>
+          </div>
+          <div class="card">
+            <table class="holdings-table">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Holdings</th>
+                  <th>Avg buy</th>
+                  <th>Value</th>
+                  <th>P&amp;L</th>
+                  <th>Alloc</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BTC</strong></td>
+                  <td>0.18</td>
+                  <td>$58,200</td>
+                  <td>$12,211</td>
+                  <td class="up">+16.6%</td>
+                  <td>
+                    49%
+                    <div class="alloc-bar"><div class="alloc-fill" style="width:49%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>ETH</strong></td>
+                  <td>2.4</td>
+                  <td>$2,890</td>
+                  <td>$8,189</td>
+                  <td class="up">+18.1%</td>
+                  <td>
+                    33%
+                    <div class="alloc-bar"><div class="alloc-fill" style="width:33%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>SOL</strong></td>
+                  <td>28</td>
+                  <td>$112</td>
+                  <td>$4,150</td>
+                  <td class="up">+32.3%</td>
+                  <td>
+                    17%
+                    <div class="alloc-bar"><div class="alloc-fill" style="width:17%"></div></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">LOOK<span>.</span></a>
+          <p>Crypto at a glance — intelligence that helps you understand the market in about 60 seconds.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="news.html">News</a>
+          <a href="markets.html">Markets</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="events.html">Events</a>
+          <a href="ai.html">Ask Crypto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="community.html">Community</a>
+          <a href="learn.html">Learn</a>
+          <a href="india.html">LOOK India</a>
+          <a href="markets.html">Watchlist</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Disclaimer</a>
+          <a href="#">Privacy</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        LOOK is an information and research platform. Market data and AI-generated insights may be inaccurate or delayed and are not financial advice.
+        Figures on this prototype are sample/demo data unless connected to a live provider. Never share seed phrases or private keys with LOOK or any website.
+      </p>
+      <div class="footer-bottom">
+        <span>© 2026 LOOK · Crypto at a glance</span>
+        <span>Build for clarity. Build for trust. Build for scale.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

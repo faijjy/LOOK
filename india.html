@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOK India — Crypto at a glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-banner"><strong>LOOK INDIA</strong> — Global product with a first-class India layer. Sample content only.</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">LOOK<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="events.html">Events</a>
+        <a href="community.html">Community</a>
+        <a href="learn.html">Learn</a>
+        <a href="ai.html">AI</a>
+        <a href="india.html" class="active">India</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="currencyToggle" type="button" data-mode="USD">View in INR</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container page-hero">
+      <h1>LOOK India</h1>
+      <p>Regulation, tax, exchanges, Web3 startups, events and INR pricing — without limiting LOOK to India-only.</p>
+    </div>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="overview-grid" style="margin-bottom:1.5rem;grid-template-columns:repeat(4,1fr)">
+          <article class="card stat-card">
+            <div class="stat-label">BTC (INR)</div>
+            <div class="stat-value" data-usd="$67,842" data-inr="₹56.7L">$67,842</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">ETH (INR)</div>
+            <div class="stat-value" data-usd="$3,412" data-inr="₹2.85L">$3,412</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">Focus</div>
+            <div class="stat-value" style="font-size:1.1rem">Tax &amp; regulation</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-label">Layer</div>
+            <div class="stat-value" style="font-size:1.1rem">India-first</div>
+          </article>
+        </div>
+        <div class="filters">
+          <button class="filter-chip active" type="button">Regulation</button>
+          <button class="filter-chip" type="button">Tax</button>
+          <button class="filter-chip" type="button">Exchanges</button>
+          <button class="filter-chip" type="button">Web3</button>
+          <button class="filter-chip" type="button">Startups</button>
+          <button class="filter-chip" type="button">Government</button>
+          <button class="filter-chip" type="button">CBDC</button>
+        </div>
+        <div class="news-stack">
+          <article class="card news-card">
+            <div class="news-meta"><span class="badge badge-neutral">Neutral</span><span class="coin-chip">TAX</span><span>LOOK India · demo</span></div>
+            <h3>How Indian crypto tax treatment shapes trading behavior</h3>
+            <p class="news-summary">Sample educational brief on how tax rules can affect holding periods and exchange activity in India. This is informational context — not tax advice. Users should consult qualified professionals for personal situations.</p>
+            <div class="why-matters"><strong>Why it matters</strong>Local tax design influences liquidity, reporting habits and retail participation.</div>
+          </article>
+          <article class="card news-card">
+            <div class="news-meta"><span class="badge badge-neutral">Neutral</span><span class="coin-chip">RBI</span><span>LOOK India · demo</span></div>
+            <h3>Tracking RBI and SEBI developments for crypto users</h3>
+            <p class="news-summary">Placeholder for curated regulation updates with source links. LOOK will separate confirmed filings and circulars from market speculation, and label uncertainty clearly.</p>
+            <div class="why-matters"><strong>Why it matters</strong>Regulatory clarity (or the lack of it) is a first-class India product signal.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">LOOK is global crypto intelligence with a strong India layer — not an India-only product. Not financial or tax advice.</p>
+      <div class="footer-bottom"><span>© 2026 LOOK · Crypto at a glance</span></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

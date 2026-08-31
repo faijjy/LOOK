@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markets — LOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-banner"><strong>DEMO DATA</strong> — Prices and rankings are sample figures for UI validation.</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">LOOK<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="markets.html" class="active">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="events.html">Events</a>
+        <a href="community.html">Community</a>
+        <a href="learn.html">Learn</a>
+        <a href="ai.html">AI</a>
+        <a href="india.html">India</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="currencyToggle" type="button" data-mode="USD">View in INR</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-hero">
+      <h1>Markets</h1>
+      <p>Live-style explorer for price, 24H, 7D, market cap, volume and more. INR is a first-class currency toggle.</p>
+    </div>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1.25rem;">
+          <input class="search-input" type="search" placeholder="Search coins…" aria-label="Search coins" />
+          <div class="filters" style="margin:0">
+            <button class="filter-chip active" type="button">All</button>
+            <button class="filter-chip" type="button">Gainers</button>
+            <button class="filter-chip" type="button">Losers</button>
+            <button class="filter-chip" type="button">DeFi</button>
+            <button class="filter-chip" type="button">L1</button>
+            <button class="filter-chip" type="button">Meme</button>
+          </div>
+        </div>
+        <div class="card markets-table-wrap">
+          <table class="markets-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>24H</th>
+                <th>7D</th>
+                <th>Market cap</th>
+                <th>Volume</th>
+                <th>ATH</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rank">1</td>
+                <td><div class="coin-cell"><span class="asset-icon btc" style="width:28px;height:28px;font-size:11px">₿</span> Bitcoin <span style="color:var(--text-secondary);font-weight:500">BTC</span></div></td>
+                <td data-usd="$67,842" data-inr="₹56,70,000">$67,842</td>
+                <td class="up">+2.4%</td>
+                <td class="up">+5.1%</td>
+                <td>$1.33T</td>
+                <td>$28.1B</td>
+                <td>$73,750</td>
+              </tr>
+              <tr>
+                <td class="rank">2</td>
+                <td><div class="coin-cell"><span class="asset-icon eth" style="width:28px;height:28px;font-size:11px">Ξ</span> Ethereum <span style="color:var(--text-secondary);font-weight:500">ETH</span></div></td>
+                <td data-usd="$3,412" data-inr="₹2,85,000">$3,412</td>
+                <td class="up">+1.6%</td>
+                <td class="up">+3.8%</td>
+                <td>$410B</td>
+                <td>$12.4B</td>
+                <td>$4,891</td>
+              </tr>
+              <tr>
+                <td class="rank">3</td>
+                <td><div class="coin-cell"><span class="asset-icon" style="width:28px;height:28px;font-size:11px;background:#26A17B">T</span> Tether <span style="color:var(--text-secondary);font-weight:500">USDT</span></div></td>
+                <td data-usd="$1.00" data-inr="₹83.50">$1.00</td>
+                <td class="flat">0.0%</td>
+                <td class="flat">0.0%</td>
+                <td>$118B</td>
+                <td>$52B</td>
+                <td>$1.32</td>
+              </tr>
+              <tr>
+                <td class="rank">4</td>
+                <td><div class="coin-cell"><span class="asset-icon" style="width:28px;height:28px;font-size:11px;background:#F0B90B;color:#111">B</span> BNB <span style="color:var(--text-secondary);font-weight:500">BNB</span></div></td>
+                <td data-usd="$582" data-inr="₹48,600">$582</td>
+                <td class="up">+0.9%</td>
+                <td class="down">−1.2%</td>
+                <td>$85B</td>
+                <td>$1.6B</td>
+                <td>$720</td>
+              </tr>
+              <tr>
+                <td class="rank">5</td>
+                <td><div class="coin-cell"><span class="asset-icon sol" style="width:28px;height:28px;font-size:11px">S</span> Solana <span style="color:var(--text-secondary);font-weight:500">SOL</span></div></td>
+                <td data-usd="$148.20" data-inr="₹12,370">$148.20</td>
+                <td class="up">+5.1%</td>
+                <td class="up">+9.4%</td>
+                <td>$68B</td>
+                <td>$3.8B</td>
+                <td>$260</td>
+              </tr>
+              <tr>
+                <td class="rank">6</td>
+                <td><div class="coin-cell"><span class="asset-icon xrp" style="width:28px;height:28px;font-size:11px">✕</span> XRP <span style="color:var(--text-secondary);font-weight:500">XRP</span></div></td>
+                <td data-usd="$0.62" data-inr="₹51.80">$0.62</td>
+                <td class="down">−1.2%</td>
+                <td class="up">+2.0%</td>
+                <td>$35B</td>
+                <td>$1.9B</td>
+                <td>$3.84</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem;font-size:12px;color:var(--text-secondary);">Coin detail pages (charts, news, sentiment, whales, events) ship next in MVP — table rows are the entry point.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">Market data may be delayed. Demo figures only. Not financial advice.</p>
+      <div class="footer-bottom"><span>© 2026 LOOK · Crypto at a glance</span></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

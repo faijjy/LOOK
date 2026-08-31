@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — LOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-banner"><strong>DEMO DATA</strong> — Event listings are sample content. User submissions will use Pending → Approved moderation.</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">LOOK<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="markets.html">Markets</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="community.html">Community</a>
+        <a href="learn.html">Learn</a>
+        <a href="ai.html">AI</a>
+        <a href="india.html">India</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-primary" type="button">Submit event</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-hero">
+      <h1>Events</h1>
+      <p>Conferences, unlocks, airdrops, upgrades, governance, regulation and community meetups — global and India.</p>
+    </div>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="filters">
+          <button class="filter-chip active" type="button">All</button>
+          <button class="filter-chip" type="button">Unlocks</button>
+          <button class="filter-chip" type="button">Conferences</button>
+          <button class="filter-chip" type="button">Listings</button>
+          <button class="filter-chip" type="button">Upgrades</button>
+          <button class="filter-chip" type="button">India</button>
+          <button class="filter-chip" type="button">Community</button>
+        </div>
+        <div class="events-grid">
+          <article class="card event-card">
+            <span class="event-cat">Token unlock</span>
+            <div class="event-date">Sep 4 · 14:00 UTC</div>
+            <h3>Arbitrum team unlock window</h3>
+            <p class="event-desc">Scheduled vesting release — watch circulating supply around the window.</p>
+            <div class="news-actions" style="margin-top:0.35rem">
+              <button class="btn btn-ghost" type="button">Interested</button>
+              <button class="btn btn-ghost" type="button">Going</button>
+            </div>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">Conference</span>
+            <div class="event-date">Sep 12–14 · Singapore</div>
+            <h3>TOKEN2049 Singapore</h3>
+            <p class="event-desc">Major Asia conference — launches and founder panels often cluster here.</p>
+            <div class="news-actions" style="margin-top:0.35rem">
+              <button class="btn btn-ghost" type="button">Interested</button>
+              <button class="btn btn-ghost" type="button">Share</button>
+            </div>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">India · Meetup</span>
+            <div class="event-date">Sep 8 · Bengaluru</div>
+            <h3>Web3 builders meetup — Bengaluru</h3>
+            <p class="event-desc">Startups, regulation talk and local founder updates.</p>
+            <div class="news-actions" style="margin-top:0.35rem">
+              <button class="btn btn-ghost" type="button">Interested</button>
+              <button class="btn btn-ghost" type="button">Going</button>
+            </div>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">Protocol upgrade</span>
+            <div class="event-date">Sep 18 · TBD</div>
+            <h3>Sample L2 network upgrade</h3>
+            <p class="event-desc">Demo placeholder for upgrade tracking with status and related assets.</p>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">Listing</span>
+            <div class="event-date">Sep 6 · Exchange TBA</div>
+            <h3>Sample token listing window</h3>
+            <p class="event-desc">Listings/delistings tracked with clear timestamps and source links in production.</p>
+          </article>
+          <article class="card event-card">
+            <span class="event-cat">Governance</span>
+            <div class="event-date">Sep 10 · Snapshot</div>
+            <h3>Sample DAO governance vote</h3>
+            <p class="event-desc">Governance votes with links to proposals — labeled as community process, not advice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">User-created events require moderation (Pending → Approved/Rejected). Demo content only.</p>
+      <div class="footer-bottom"><span>© 2026 LOOK · Crypto at a glance</span></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

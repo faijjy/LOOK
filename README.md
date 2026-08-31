@@ -6,7 +6,8 @@ Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Pr
 
 ## Live
 
-- **Production:** https://look-henna.vercel.app
+- **Production:** https://look-vercel.vercel.app
+- **Also:** https://look-henna.vercel.app
 - **GitHub:** https://github.com/faijjy/LOOK
 - **Vercel project:** https://vercel.com/faizan-d674/look
 

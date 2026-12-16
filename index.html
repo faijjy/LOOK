@@ -156,61 +156,43 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-section">
       <h1 class="sr-only">LookCrypto — live cryptocurrency news</h1>
 
-      <!-- TOP STORIES: image + summary -->
+      <!-- TOP STORY: wide feature card -->
       <section aria-labelledby="top-heading" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between border-b border-rule pb-gutter-sm">
-          <h2 id="top-heading" class="font-headline text-headline-md text-light-on-surface">Top Stories</h2>
+          <h2 id="top-heading" class="font-headline text-headline-md text-light-on-surface">Top Story</h2>
           <span class="font-label text-label-sm text-light-on-surface-variant uppercase" id="top-sub">Auto-updated from publishers</span>
         </div>
-        <div id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl" aria-live="polite">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md animate-pulse" aria-hidden="true">
-            <div class="aspect-video w-full bg-light-surface-container-low rounded-sm"></div>
-            <div class="h-4 w-1/3 bg-light-surface-container-low rounded-sm"></div>
-            <div class="h-8 w-5/6 bg-light-surface-container-low rounded-sm"></div>
-            <div class="h-16 w-full bg-light-surface-container-low rounded-sm"></div>
-          </div>
-          <div class="lg:col-span-5 flex flex-col gap-gutter-md animate-pulse" aria-hidden="true">
-            <div class="h-28 bg-light-surface-container-low rounded-sm"></div>
-            <div class="h-28 bg-light-surface-container-low rounded-sm"></div>
-            <div class="h-28 bg-light-surface-container-low rounded-sm"></div>
+        <div id="hero" aria-live="polite" class="lg:min-h-[420px]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center animate-pulse" aria-hidden="true">
+            <div class="lg:col-span-7 aspect-video bg-light-surface-container-low rounded-sm"></div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md justify-center">
+              <div class="h-4 w-1/3 bg-light-surface-container-low rounded-sm"></div>
+              <div class="h-10 w-5/6 bg-light-surface-container-low rounded-sm"></div>
+              <div class="h-24 w-full bg-light-surface-container-low rounded-sm"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- LIVE NEWS timeline + sidebar -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-        <section id="live" aria-labelledby="live-heading" class="lg:col-span-8 flex flex-col gap-gutter-md scroll-mt-gutter-lg">
-          <div class="flex items-center justify-between border-b border-rule pb-gutter-sm gap-gutter-md flex-wrap">
-            <h2 id="live-heading" class="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
-              <span class="live-dot w-2.5 h-2.5 rounded-full bg-loss" aria-hidden="true"></span>
-              Live News
-            </h2>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Tap a headline for its summary</span>
-          </div>
-          <div id="chips" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Filter by category"></div>
-          <ol id="feed" class="relative border-l border-light-surface-dim ml-1.5 flex flex-col gap-gutter-sm" aria-live="polite"></ol>
-          <div class="flex justify-center pt-gutter-sm">
-            <button type="button" id="more-btn" hidden class="px-gutter-lg py-gutter-sm border border-rule text-light-on-surface font-label text-label-md rounded-sm hover:bg-light-surface-container-low">Load more stories</button>
-          </div>
-        </section>
+      <!-- LATEST NEWS: card grid -->
+      <section id="live" aria-labelledby="live-heading" class="flex flex-col gap-gutter-md scroll-mt-gutter-lg">
+        <div class="flex items-center justify-between border-b border-rule pb-gutter-sm gap-gutter-md flex-wrap">
+          <h2 id="live-heading" class="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
+            <span class="live-dot w-2.5 h-2.5 rounded-full bg-loss" aria-hidden="true"></span>
+            Latest News
+          </h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant min-h-[14px]" id="grid-count"></span>
+        </div>
+        <div id="chips" class="flex flex-wrap gap-gutter-sm min-h-[34px]" role="group" aria-label="Filter by category"></div>
 
-        <aside class="lg:col-span-4 lg:border-l lg:border-light-surface-container-high lg:pl-gutter-xl flex flex-col gap-gutter-xl">
-          <section aria-labelledby="popular-crypto-heading" class="bg-light-surface-container-low border border-light-surface-container-high rounded p-gutter-md flex flex-col gap-gutter-md">
-            <div class="flex items-center justify-between border-b border-light-surface-container-high pb-gutter-sm">
-              <h2 id="popular-crypto-heading" class="font-headline text-headline-sm text-light-on-surface">Popular Markets</h2>
-              <a href="markets.html" class="font-label text-label-md text-light-on-surface hover:underline">View all →</a>
-            </div>
-            <div id="popular" class="flex flex-col divide-y divide-light-surface-container-high"></div>
-            <p class="font-label text-label-sm text-light-on-surface-variant">Sample prices for illustration.</p>
-          </section>
+        <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
 
-          <section aria-labelledby="sources-heading" class="flex flex-col gap-gutter-sm">
-            <h2 id="sources-heading" class="font-headline text-headline-sm text-light-on-surface border-b border-rule pb-gutter-sm">News Sources</h2>
-            <ul id="sources" class="flex flex-col divide-y divide-light-surface-container-high"></ul>
-            <p class="font-body text-body-sm text-light-on-surface-variant">Headlines and short excerpts come from each publisher's public RSS feed. Every story links to the original article.</p>
-          </section>
-        </aside>
-      </div>
+        <div id="sentinel" class="h-px" aria-hidden="true"></div>
+        <div class="flex justify-center pt-gutter-sm">
+          <button type="button" id="more-btn" hidden class="px-gutter-lg py-gutter-sm border border-rule text-light-on-surface font-label text-label-md rounded-sm hover:bg-light-surface-container-low">Load more stories</button>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-center" id="sources-note"></p>
+      </section>
     </main>
 
     <footer class="border-t border-rule bg-light-surface-container-low mt-gutter-xl">
@@ -305,12 +287,12 @@
 
       var CATS = ['Bitcoin', 'Ethereum', 'Altcoins', 'DeFi', 'Regulation', 'Web3', 'Markets'];
       var REFRESH_MS = 5 * 60 * 1000;
-      var PAGE = 15;
+      var PAGE = 12;
       var MARKETS = [
         ['Bitcoin', 'BTC', '$98,420.50', 2.84], ['Ethereum', 'ETH', '$3,642.10', 1.92], ['Solana', 'SOL', '$218.45', 4.15],
         ['XRP', 'XRP', '$2.41', -0.62], ['Cardano', 'ADA', '$1.08', 1.44], ['Chainlink', 'LINK', '$26.80', 3.20]
       ];
-      var state = { items: [], cat: 'All', shown: PAGE, mobIdx: 0, updatedAt: 0, loaded: false, failed: false };
+      var state = { items: [], cat: 'All', shown: PAGE, rendered: 0, mobIdx: 0, updatedAt: 0, loaded: false, failed: false };
 
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, cls, text) {
@@ -389,7 +371,7 @@
         return a;
       }
       function message(text, withRetry) {
-        var box = el('div', 'lg:col-span-12 border border-light-surface-container-high bg-light-surface-container-low rounded-sm p-gutter-lg flex flex-col items-start gap-gutter-sm');
+        var box = el('div', 'col-span-full border border-light-surface-container-high bg-light-surface-container-low rounded-sm p-gutter-lg flex flex-col items-start gap-gutter-sm');
         box.appendChild(el('p', 'font-body text-body-md text-light-secondary', text));
         if (withRetry) {
           var b = el('button', 'px-gutter-md py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-md rounded-sm', 'Try again');
@@ -400,9 +382,9 @@
         return box;
       }
 
-      /* ---------- desktop: top stories ---------- */
-      var heroIds = {};
-      // Lead + 3 side cards: recent, with image and a real summary, from different publishers where possible.
+      /* ---------- desktop: top story (wide feature card) ---------- */
+      var leadId = null;
+      // Best stories first: recent, with image and a real summary, from different publishers where possible.
       function pickHero(items) {
         function good(i) {
           return i.image && i.summary && i.summary.split(' ').length >= 25 && !/\/newsletters?\//.test(i.url);
@@ -425,46 +407,29 @@
         var hero = $('hero');
         if (!state.loaded) return; // keep the skeleton until data arrives
         hero.replaceChildren();
-        heroIds = {};
+        leadId = null;
         if (!items.length) {
           hero.appendChild(message(state.failed ? 'Could not load the news feed right now.' : 'No stories in ' + state.cat + ' right now. Try another category.', state.failed));
           return;
         }
-        var picks = pickHero(items);
-        var lead = picks[0];
-        var side = picks.slice(1);
-        heroIds[lead.id] = true;
-
-        var left = el('article', 'lg:col-span-7 flex flex-col gap-gutter-md');
-        left.appendChild(imageLink(lead, mediaBox(lead, 'aspect-video w-full rounded-sm', true)));
-        left.appendChild(metaRow(lead, true));
+        var lead = pickHero(items)[0];
+        leadId = lead.id;
+        var art = el('article', 'grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center');
+        var imgLink = imageLink(lead, mediaBox(lead, 'aspect-video w-full rounded-sm', true));
+        imgLink.className = 'lg:col-span-7 block';
+        art.appendChild(imgLink);
+        var body = el('div', 'lg:col-span-5 flex flex-col gap-gutter-md');
+        body.appendChild(metaRow(lead, true));
         var h = el('h3', 'font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance');
         h.appendChild(extLink(lead, 'hover:underline', lead.title));
-        left.appendChild(h);
-        if (lead.summary) left.appendChild(el('p', 'font-body text-body-lg text-light-secondary text-pretty', lead.summary));
-        left.appendChild(extLink(lead, 'inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline w-fit', 'Read the full story on ' + lead.source + ' →'));
-        hero.appendChild(left);
-
-        var right = el('div', 'lg:col-span-5 flex flex-col divide-y divide-light-surface-container-high lg:border-l lg:border-light-surface-container-high lg:pl-gutter-lg');
-        side.forEach(function (it, i) {
-          heroIds[it.id] = true;
-          var card = el('article', 'flex gap-gutter-md items-start ' + (i ? 'pt-gutter-md ' : 'pb-gutter-md ') + (i && i < side.length - 1 ? 'pb-gutter-md' : ''));
-          var wrap = imageLink(it, mediaBox(it, 'w-28 sm:w-36 aspect-[4/3] rounded-sm shrink-0', false));
-          wrap.className = 'block shrink-0';
-          card.appendChild(wrap);
-          var body = el('div', 'flex flex-col gap-gutter-xs min-w-0');
-          body.appendChild(metaRow(it));
-          var t = el('h3', 'font-headline text-title-lg text-light-on-surface text-balance');
-          t.appendChild(extLink(it, 'hover:underline', it.title));
-          body.appendChild(t);
-          if (it.summary) body.appendChild(el('p', 'font-body text-body-sm text-light-secondary line-clamp-3', it.summary));
-          card.appendChild(body);
-          right.appendChild(card);
-        });
-        hero.appendChild(right);
+        body.appendChild(h);
+        if (lead.summary) body.appendChild(el('p', 'font-body text-body-lg text-light-secondary text-pretty', lead.summary));
+        body.appendChild(extLink(lead, 'inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline w-fit', 'Read the full story on ' + lead.source + ' →'));
+        art.appendChild(body);
+        hero.appendChild(art);
       }
 
-      /* ---------- desktop: live timeline ---------- */
+      /* ---------- desktop: category chips + card grid ---------- */
       function renderChips() {
         var box = $('chips');
         box.replaceChildren();
@@ -481,71 +446,64 @@
           box.appendChild(b);
         });
       }
-      function renderFeed(items) {
-        var feed = $('feed');
-        feed.replaceChildren();
-        var rest = items.filter(function (i) { return !heroIds[i.id]; });
+      function cardEl(it) {
+        var card = el('article', 'flex flex-col bg-light-surface-container-low border border-light-surface-container-high rounded-sm overflow-hidden transition-colors hover:border-light-on-surface-variant');
+        card.appendChild(imageLink(it, mediaBox(it, 'aspect-video w-full', false)));
+        var body = el('div', 'flex flex-col gap-gutter-sm p-gutter-md flex-1');
+        body.appendChild(metaRow(it));
+        var h = el('h3', 'font-headline text-title-lg text-light-on-surface text-balance');
+        h.appendChild(extLink(it, 'hover:underline', it.title));
+        body.appendChild(h);
+        if (it.summary) body.appendChild(el('p', 'font-body text-body-md text-light-secondary text-pretty', it.summary));
+        var foot = el('div', 'mt-auto pt-gutter-sm border-t border-light-surface-container-high');
+        foot.appendChild(extLink(it, 'font-label text-label-md text-light-on-surface hover:underline', 'Read on ' + it.source + ' →'));
+        body.appendChild(foot);
+        card.appendChild(body);
+        return card;
+      }
+      function gridItems() {
+        return view().filter(function (i) { return i.id !== leadId; });
+      }
+      function appendGrid(items) {
+        var end = Math.min(state.shown, items.length);
+        var frag = document.createDocumentFragment();
+        for (var i = state.rendered; i < end; i++) frag.appendChild(cardEl(items[i]));
+        $('grid').appendChild(frag);
+        state.rendered = end;
+        $('more-btn').hidden = end >= items.length;
+        $('grid-count').textContent = items.length ? 'Showing ' + end + ' of ' + items.length + ' stories' : '';
+      }
+      function renderGrid() {
+        var g = $('grid');
+        g.replaceChildren();
+        state.rendered = 0;
         if (!state.loaded) {
-          for (var s = 0; s < 6; s++) feed.appendChild(el('li', 'ml-gutter-md h-14 bg-light-surface-container-low rounded-sm animate-pulse'));
+          for (var s = 0; s < 6; s++) g.appendChild(el('div', 'h-[440px] bg-light-surface-container-low rounded-sm animate-pulse'));
           $('more-btn').hidden = true;
           return;
         }
-        if (!rest.length) {
-          feed.appendChild(el('li', 'ml-gutter-md font-body text-body-md text-light-secondary', 'No more stories in this category right now.'));
+        var items = gridItems();
+        if (!items.length) {
+          g.appendChild(message('No more stories in this category right now.', false));
+          $('more-btn').hidden = true;
+          $('grid-count').textContent = '';
+          return;
         }
-        rest.slice(0, state.shown).forEach(function (it, idx) {
-          var li = el('li', 'relative pl-gutter-md');
-          var dot = el('span', 'absolute -left-[5px] top-5 w-2 h-2 rounded-full ' + (idx === 0 ? 'bg-loss' : 'bg-light-surface-dim'));
-          dot.setAttribute('aria-hidden', 'true');
-          li.appendChild(dot);
-
-          var d = el('details', 'bg-light-surface-container-low border border-light-surface-container-high rounded-sm');
-          var sum = el('summary', 'cursor-pointer p-gutter-md flex items-start justify-between gap-gutter-md');
-          var left = el('div', 'flex flex-col gap-gutter-xs min-w-0');
-          var t = el('span', 'js-ago font-mono text-mono-sm text-light-on-surface-variant tabular-nums', ago(it.publishedAt));
-          t.dataset.ts = it.publishedAt;
-          left.appendChild(t);
-          left.appendChild(el('h3', 'font-title text-title-md text-light-on-surface text-balance', it.title));
-          sum.appendChild(left);
-          var right = el('div', 'flex items-center gap-gutter-sm shrink-0');
-          right.appendChild(el('span', 'hidden sm:inline-flex px-gutter-sm py-gutter-xs border border-light-surface-dim rounded-sm font-label text-label-sm text-light-on-surface', it.source));
-          var chev = el('span', 'chev material-symbols-outlined text-title-lg text-light-on-surface-variant transition-transform', 'expand_more');
-          chev.setAttribute('aria-hidden', 'true');
-          right.appendChild(chev);
-          sum.appendChild(right);
-          d.appendChild(sum);
-
-          var body = el('div', 'px-gutter-md pb-gutter-md flex flex-col sm:flex-row gap-gutter-md');
-          if (it.image) {
-            var m = mediaBox(it, 'w-full sm:w-40 aspect-video sm:aspect-[4/3] rounded-sm shrink-0', false);
-            body.appendChild(m);
-          }
-          var txt = el('div', 'flex flex-col gap-gutter-sm');
-          var mr = el('div', 'flex items-center gap-gutter-sm flex-wrap');
-          mr.appendChild(badge(it.category));
-          mr.appendChild(el('span', 'font-label text-label-sm text-light-on-surface-variant', 'Via ' + it.source));
-          txt.appendChild(mr);
-          if (it.summary) txt.appendChild(el('p', 'font-body text-body-md text-light-secondary text-pretty', it.summary));
-          txt.appendChild(extLink(it, 'inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline w-fit', 'Read original →'));
-          body.appendChild(txt);
-          d.appendChild(body);
-          li.appendChild(d);
-          feed.appendChild(li);
-        });
-        $('more-btn').hidden = rest.length <= state.shown;
+        appendGrid(items);
+      }
+      function loadMore() {
+        if (!state.loaded) return;
+        state.shown += PAGE;
+        appendGrid(gridItems());
       }
 
-      function renderSidebar() {
-        var counts = {};
-        state.items.forEach(function (i) { counts[i.source] = (counts[i.source] || 0) + 1; });
-        var ul = $('sources');
-        ul.replaceChildren();
-        Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).forEach(function (s) {
-          var li = el('li', 'py-gutter-sm flex items-center justify-between');
-          li.appendChild(el('span', 'font-title text-title-md text-light-on-surface', s));
-          li.appendChild(el('span', 'font-mono text-mono-sm text-light-on-surface-variant tabular-nums', counts[s] + ' stories'));
-          ul.appendChild(li);
-        });
+      function renderSources() {
+        var names = {};
+        state.items.forEach(function (i) { names[i.source] = (names[i.source] || 0) + 1; });
+        var list = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; });
+        $('sources-note').textContent = list.length
+          ? 'Headlines and short excerpts via public RSS feeds from ' + list.join(', ') + '. Every card links to the original article.'
+          : '';
       }
       function renderMarkets() {
         var tick = $('ticker');
@@ -556,19 +514,6 @@
           g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums', m[2]));
           g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + (m[3] < 0 ? 'text-loss' : 'text-gain'), pct(m[3])));
           tick.appendChild(g);
-        });
-        var pop = $('popular');
-        MARKETS.slice(0, 5).forEach(function (m) {
-          var row = el('div', 'py-gutter-sm flex items-center justify-between gap-gutter-sm');
-          var l = el('div', 'flex flex-col');
-          l.appendChild(el('span', 'font-title text-title-md', m[0]));
-          l.appendChild(el('span', 'font-mono text-mono-sm text-light-on-surface-variant', m[1]));
-          var r = el('div', 'text-right flex flex-col');
-          r.appendChild(el('span', 'font-mono text-mono-md tabular-nums', m[2]));
-          r.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + (m[3] < 0 ? 'text-loss' : 'text-gain'), pct(m[3])));
-          row.appendChild(l);
-          row.appendChild(r);
-          pop.appendChild(row);
         });
       }
 
@@ -638,8 +583,8 @@
         var items = view();
         renderHero(items);
         renderChips();
-        renderFeed(items);
-        renderSidebar();
+        renderGrid();
+        renderSources();
         renderMobileCats();
         renderMobile(mobileItems());
         updateNav();
@@ -684,7 +629,13 @@
       }
 
       /* ---------- events ---------- */
-      $('more-btn').addEventListener('click', function () { state.shown += PAGE; renderFeed(view()); });
+      $('more-btn').addEventListener('click', loadMore);
+      // Infinite scroll: load the next batch of cards shortly before the bottom is reached.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting && !$('more-btn').hidden) loadMore();
+        }, { rootMargin: '600px 0px' }).observe($('sentinel'));
+      }
 
       document.querySelectorAll('#desktop-nav a[data-cat]').forEach(function (a) {
         a.addEventListener('click', function (e) {

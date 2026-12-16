@@ -18,8 +18,8 @@ const FEEDS = [
 const PER_FEED = 20;
 const MAX_ITEMS = 60;
 const TIMEOUT_MS = 6000;
-const SUMMARY_MIN_WORDS = 35;
-const SUMMARY_MAX_WORDS = 60;
+const SUMMARY_MIN_WORDS = 55;
+const SUMMARY_MAX_WORDS = 65;
 
 const CATEGORIES = [
   ['Regulation', /\b(sec|cftc|regulat\w*|lawsuit|court|ban|bill|senate|congress|mica|compliance|tax|legal|lawmakers?|treasury department|etf approval)\b/i],
@@ -115,7 +115,8 @@ function escapeRe(s) {
 
 function buildSummary(descRaw, contentRaw, title, source) {
   let text = toPlainText(descRaw);
-  if (text.split(' ').length < 18) {
+  // Excerpts are often short; fall back to the article body to reach ~60 words.
+  if (text.split(' ').length < SUMMARY_MIN_WORDS) {
     const alt = toPlainText(contentRaw);
     if (alt.length > text.length) text = alt;
   }
@@ -124,7 +125,8 @@ function buildSummary(descRaw, contentRaw, title, source) {
   if (title) text = text.replace(new RegExp('^' + escapeRe(title) + '\\s*[:.\\-–—]?\\s*', 'i'), '');
   text = text
     .replace(/The post .{0,200}? appeared first on .*$/i, '')
-    .replace(/\s*(Read more|Continue reading|Click here to read more)\b.*$/i, '')
+    .replace(/\s*(Read more|Continue reading|Click here to read more|Read the full story on)\b.*$/i, '')
+    .replace(/\s*Understand the crypto stories that matter.*$/i, '')
     .replace(/\s*\[(…|\.\.\.)\]\s*$/, '')
     .replace(/\s+/g, ' ')
     .trim();

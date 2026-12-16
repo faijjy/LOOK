@@ -424,6 +424,7 @@
         h.appendChild(extLink(lead, 'hover:underline', lead.title));
         body.appendChild(h);
         if (lead.summary) body.appendChild(el('p', 'font-body text-body-lg text-light-secondary text-pretty', lead.summary));
+        if (lead.ai) body.appendChild(el('span', 'font-label text-label-sm text-light-on-surface-variant', 'AI-generated summary of the publisher\'s article text'));
         body.appendChild(extLink(lead, 'inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline w-fit', 'Read the full story on ' + lead.source + ' →'));
         art.appendChild(body);
         hero.appendChild(art);
@@ -455,8 +456,9 @@
         h.appendChild(extLink(it, 'hover:underline', it.title));
         body.appendChild(h);
         if (it.summary) body.appendChild(el('p', 'font-body text-body-md text-light-secondary text-pretty', it.summary));
-        var foot = el('div', 'mt-auto pt-gutter-sm border-t border-light-surface-container-high');
+        var foot = el('div', 'mt-auto pt-gutter-sm border-t border-light-surface-container-high flex items-center justify-between gap-gutter-sm');
         foot.appendChild(extLink(it, 'font-label text-label-md text-light-on-surface hover:underline', 'Read on ' + it.source + ' →'));
+        if (it.ai) foot.appendChild(el('span', 'font-label text-label-sm text-light-on-surface-variant', 'AI summary'));
         body.appendChild(foot);
         card.appendChild(body);
         return card;

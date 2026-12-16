@@ -94,12 +94,18 @@
       color-scheme: dark;
     }
     .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
-    summary { list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    details[open] > summary .chev { transform: rotate(180deg); }
+    [hidden] { display: none !important; }
+    /* Mobile reel: full-screen story slides that snap one at a time (Reels / Inshorts style). */
+    .reel { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .reel::-webkit-scrollbar { display: none; }
+    .m-summary { font-size: 17px; line-height: 27px; }
+    @media (max-height: 760px) { .m-summary { font-size: 15px; line-height: 23px; } }
+    @media (max-height: 640px) { .m-summary { font-size: 14px; line-height: 21px; } }
+    @keyframes swipe-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .swipe-bounce { animation: swipe-bounce 1.4s ease-in-out infinite; }
     @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
     .live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .live-dot, .animate-pulse { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .live-dot, .animate-pulse, .swipe-bounce { animation: none; } }
   </style>
 </head>
 
@@ -221,54 +227,30 @@
   </div>
 
   <!-- ===================================================== -->
-  <!-- MOBILE (below md): single-card swipe-style feed       -->
+  <!-- MOBILE (below md): full-screen swipe reel         -->
   <!-- ===================================================== -->
-  <div class="md:hidden min-h-[100dvh] flex flex-col bg-light-surface-container-lowest">
+  <div class="md:hidden fixed inset-0 flex flex-col bg-light-surface-container-lowest">
     <h1 class="sr-only">LookCrypto — live cryptocurrency news</h1>
 
-    <header class="bg-light-surface-container-lowest border-b border-light-surface-container-high pl-gutter-md pr-gutter-sm py-gutter-sm flex items-center gap-gutter-sm">
+    <header class="shrink-0 bg-light-surface-container-lowest border-b border-light-surface-container-high pl-gutter-md pr-gutter-sm py-gutter-sm flex items-center gap-gutter-sm">
       <nav aria-label="Feed categories" id="mobile-cats" class="flex-1 flex items-center gap-gutter-lg overflow-x-auto"></nav>
       <button type="button" data-theme-toggle aria-label="Toggle dark mode" class="shrink-0 inline-flex items-center justify-center w-8 h-8 text-light-on-surface">
         <span class="material-symbols-outlined text-title-lg theme-icon" aria-hidden="true">dark_mode</span>
       </button>
     </header>
 
-    <main class="flex-1 flex flex-col" id="mobile-main">
-      <div id="m-media" class="relative w-full aspect-video bg-light-surface-container-low overflow-hidden"></div>
-
-      <article class="flex-1 px-gutter-md pt-gutter-md pb-gutter-md flex flex-col gap-gutter-md bg-light-surface-container-lowest" aria-live="polite">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span id="m-cat" class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-sm uppercase rounded-sm">Loading</span>
-            <span id="m-counter" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
-          </div>
-          <button type="button" id="share-btn" aria-label="Share summary" class="text-light-on-surface hover:text-light-secondary">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
-          </button>
-        </div>
-
-        <h2 id="m-headline" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Loading the latest stories…</h2>
-        <p id="m-summary" class="font-body text-body-lg text-light-secondary text-pretty"></p>
-
-        <div class="mt-auto pt-gutter-xs flex items-center justify-between gap-gutter-sm">
-          <span id="m-meta" class="font-label text-label-sm text-light-on-surface-variant tabular-nums"></span>
-          <a id="m-source" href="news.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline">
-            <span>Full source</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
-          </a>
-        </div>
-      </article>
-
-      <button type="button" id="next-story-btn" class="w-full text-left bg-light-surface-container-low border-t border-light-surface-container-high px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
-        <span class="flex flex-col gap-gutter-xs">
-          <span id="next-story-title" class="font-title text-title-md text-light-on-surface text-balance">Next story</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant">Tap for next 60-second summary</span>
+    <!-- Reel: one full-height story per swipe -->
+    <div class="relative flex-1 min-h-0">
+      <main id="reel" tabindex="0" aria-label="News stories. Swipe up for the next story." class="reel absolute inset-0 overflow-y-scroll snap-y snap-mandatory overscroll-contain"></main>
+      <div id="swipe-hint" hidden class="pointer-events-none absolute inset-x-0 top-[36%] -mt-12 flex justify-center">
+        <span class="swipe-bounce inline-flex items-center gap-gutter-xs pl-gutter-sm pr-gutter-md py-gutter-xs bg-light-on-surface text-light-surface-container-lowest font-label text-label-md rounded-full shadow-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard_arrow_up</span>
+          Swipe up for next
         </span>
-        <span class="material-symbols-outlined text-title-lg text-light-on-surface shrink-0" aria-hidden="true">keyboard_arrow_up</span>
-      </button>
-    </main>
+      </div>
+    </div>
 
-    <nav aria-label="Primary mobile navigation" class="sticky bottom-0 bg-light-surface-container-lowest border-t border-rule px-gutter-xl py-gutter-sm flex items-center justify-between">
+    <nav aria-label="Primary mobile navigation" class="shrink-0 bg-light-surface-container-lowest border-t border-rule px-gutter-xl py-gutter-sm flex items-center justify-between">
       <a href="markets.html" aria-label="Markets" class="inline-flex items-center justify-center w-10 h-8 text-light-secondary hover:text-light-on-surface">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">show_chart</span>
       </a>
@@ -292,7 +274,7 @@
         ['Bitcoin', 'BTC', '$98,420.50', 2.84], ['Ethereum', 'ETH', '$3,642.10', 1.92], ['Solana', 'SOL', '$218.45', 4.15],
         ['XRP', 'XRP', '$2.41', -0.62], ['Cardano', 'ADA', '$1.08', 1.44], ['Chainlink', 'LINK', '$26.80', 3.20]
       ];
-      var state = { items: [], cat: 'All', shown: PAGE, rendered: 0, mobIdx: 0, updatedAt: 0, loaded: false, failed: false };
+      var state = { items: [], cat: 'All', shown: PAGE, rendered: 0, updatedAt: 0, loaded: false, failed: false };
 
       var $ = function (id) { return document.getElementById(id); };
       function el(tag, cls, text) {
@@ -323,7 +305,8 @@
       }
 
       /* ---------- shared building blocks ---------- */
-      function mediaBox(item, cls, eager) {
+      // defer=true: set data-src only; the mobile reel loads it when the slide is near the viewport.
+      function mediaBox(item, cls, eager, defer) {
         var box = el('div', 'relative overflow-hidden bg-light-surface-container-low flex items-center justify-center ' + cls);
         var initial = el('span', 'font-display text-headline-lg text-light-on-surface-variant', item.source.charAt(0));
         initial.setAttribute('aria-hidden', 'true');
@@ -336,7 +319,7 @@
           img.decoding = 'async';
           img.className = 'absolute inset-0 w-full h-full object-cover';
           img.onerror = function () { img.remove(); };
-          img.src = item.image;
+          if (defer) img.dataset.src = item.image; else img.src = item.image;
           box.appendChild(img);
         }
         return box;
@@ -539,34 +522,118 @@
         var picks = pickHero(items);
         return picks.concat(items.filter(function (i) { return picks.indexOf(i) < 0; }));
       }
-      function renderMobile(items) {
-        var it = items.length ? items[state.mobIdx % items.length] : null;
-        var media = $('m-media');
-        media.replaceChildren();
-        if (!state.loaded) return;
-        if (!it) {
-          $('m-cat').textContent = state.cat === 'All' ? 'Offline' : state.cat;
-          $('m-headline').textContent = state.failed ? 'Could not load the news feed.' : 'No stories in this category yet.';
-          $('m-summary').textContent = state.failed ? 'Check your connection and tap the button below to retry.' : 'Try another category.';
-          $('m-meta').textContent = '';
-          $('m-counter').textContent = '';
-          $('next-story-title').textContent = state.failed ? 'Retry loading the feed' : 'Back to My Feed';
-          return;
+
+      // Images are only fetched when their slide is near the screen (keeps a 60-story reel light).
+      var slideObserver = null;
+      function lazyLoadSlide(slide) {
+        var imgs = slide.querySelectorAll('img[data-src]');
+        for (var i = 0; i < imgs.length; i++) {
+          imgs[i].src = imgs[i].dataset.src;
+          imgs[i].removeAttribute('data-src');
         }
-        var next = items[(state.mobIdx + 1) % items.length];
-        media.appendChild(mediaBox(it, 'w-full h-full', true));
-        $('m-cat').textContent = it.category;
-        $('m-counter').textContent = (state.mobIdx % items.length + 1) + ' / ' + items.length;
-        $('m-headline').textContent = it.title;
-        $('m-summary').textContent = it.summary || 'Open the full source for the complete story.';
-        var meta = $('m-meta');
-        meta.replaceChildren();
-        var t = el('span', 'js-ago', ago(it.publishedAt));
+      }
+      function observeSlides(reel) {
+        if (slideObserver) slideObserver.disconnect();
+        var slides = reel.querySelectorAll('article');
+        if (!('IntersectionObserver' in window)) { slides.forEach(lazyLoadSlide); return; }
+        slideObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { lazyLoadSlide(e.target); slideObserver.unobserve(e.target); }
+          });
+        }, { root: reel, rootMargin: '100% 0px' });
+        slides.forEach(function (s) { slideObserver.observe(s); });
+      }
+      function shareItem(it) {
+        if (navigator.share) navigator.share({ title: it.title, text: it.summary, url: it.url }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(it.title + ' — ' + it.url).catch(function () {});
+      }
+
+      function slideEl(it, n, total) {
+        var s = el('article', 'h-full snap-start snap-always flex flex-col bg-light-surface-container-lowest');
+        s.dataset.id = it.id;
+
+        var media = mediaBox(it, 'shrink-0 h-[36%] min-h-[150px] w-full', n === 0, n > 1);
+        var cat = badge(it.category, 'text-label-sm');
+        cat.className += ' absolute top-gutter-sm left-gutter-sm';
+        media.appendChild(cat);
+        media.appendChild(el('span', 'absolute bottom-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs bg-light-on-surface text-light-surface-container-lowest font-mono text-mono-sm tabular-nums rounded-full', (n + 1) + ' / ' + total));
+        s.appendChild(media);
+
+        var body = el('div', 'flex-1 min-h-0 overflow-hidden px-gutter-md pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm');
+        var meta = el('div', 'flex items-center gap-gutter-sm flex-wrap font-label text-label-sm text-light-on-surface-variant');
+        meta.appendChild(el('span', null, 'Via ' + it.source));
+        meta.appendChild(el('span', null, '·'));
+        var t = el('span', 'js-ago font-mono tabular-nums', ago(it.publishedAt));
         t.dataset.ts = it.publishedAt;
         meta.appendChild(t);
-        meta.appendChild(document.createTextNode(' · Via ' + it.source));
-        $('m-source').href = it.url;
-        $('next-story-title').textContent = next.title;
+        if (it.ai) { meta.appendChild(el('span', null, '·')); meta.appendChild(el('span', null, 'AI summary')); }
+        body.appendChild(meta);
+        body.appendChild(el('h2', 'font-headline text-headline-lg-mobile text-light-on-surface text-balance line-clamp-4', it.title));
+        body.appendChild(el('p', 'm-summary font-body text-light-secondary text-pretty', it.summary || 'Open the full source for the complete story.'));
+
+        var foot = el('div', 'mt-auto pt-gutter-sm flex items-center justify-between gap-gutter-sm');
+        var read = extLink(it, 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent-yellow text-on-accent-yellow font-label text-label-md rounded-sm', 'Read on ' + it.source);
+        var ic = el('span', 'material-symbols-outlined text-body-md', 'open_in_new');
+        ic.setAttribute('aria-hidden', 'true');
+        read.appendChild(ic);
+        foot.appendChild(read);
+        var share = el('button', 'inline-flex items-center justify-center w-10 h-10 text-light-on-surface hover:text-light-secondary');
+        share.type = 'button';
+        share.setAttribute('aria-label', 'Share this story');
+        var si = el('span', 'material-symbols-outlined text-title-lg', 'share');
+        si.setAttribute('aria-hidden', 'true');
+        share.appendChild(si);
+        share.addEventListener('click', function () { shareItem(it); });
+        foot.appendChild(share);
+        body.appendChild(foot);
+        s.appendChild(body);
+        return s;
+      }
+      function messageSlide(title, sub, retry) {
+        var s = el('article', 'h-full snap-start flex flex-col items-center justify-center gap-gutter-md px-gutter-lg text-center');
+        s.appendChild(el('h2', 'font-headline text-headline-md text-light-on-surface', title));
+        if (sub) s.appendChild(el('p', 'font-body text-body-md text-light-secondary', sub));
+        if (retry) {
+          var b = el('button', 'px-gutter-md py-gutter-sm bg-accent-yellow text-on-accent-yellow font-label text-label-md rounded-sm', 'Try again');
+          b.type = 'button';
+          b.addEventListener('click', load);
+          s.appendChild(b);
+        }
+        return s;
+      }
+      function renderMobile(items, reset) {
+        var reel = $('reel');
+        var hint = $('swipe-hint');
+        // Remember the story being read so an auto-refresh doesn't jump back to the top.
+        var keepId = null;
+        if (!reset && reel.clientHeight) {
+          var cur = reel.children[Math.round(reel.scrollTop / reel.clientHeight)];
+          keepId = cur && cur.dataset ? cur.dataset.id : null;
+        }
+        reel.replaceChildren();
+        hint.hidden = true;
+        if (!state.loaded) { reel.appendChild(messageSlide('Loading the latest stories…', '', false)); return; }
+        if (!items.length) {
+          reel.appendChild(messageSlide(
+            state.failed ? 'Could not load the news feed.' : 'No stories in this category yet.',
+            state.failed ? 'Check your connection and try again.' : 'Try another category.', state.failed));
+          return;
+        }
+        items.forEach(function (it, i) { reel.appendChild(slideEl(it, i, items.length)); });
+        var end = messageSlide('You’re all caught up', 'New stories appear here automatically.', false);
+        var top = el('button', 'px-gutter-md py-gutter-sm border border-rule text-light-on-surface font-label text-label-md rounded-sm', 'Back to top');
+        top.type = 'button';
+        top.addEventListener('click', function () { reel.scrollTo({ top: 0, behavior: 'smooth' }); });
+        end.appendChild(top);
+        reel.appendChild(end);
+        observeSlides(reel);
+
+        var target = keepId ? reel.querySelector('[data-id="' + keepId + '"]') : null;
+        reel.scrollTop = target ? target.offsetTop : 0;
+        if (!target) {
+          hint.hidden = false;
+          reel.addEventListener('scroll', function () { hint.hidden = true; }, { once: true, passive: true });
+        }
       }
 
       /* ---------- orchestration ---------- */
@@ -581,21 +648,21 @@
           if (on) links[i].setAttribute('aria-current', 'page'); else links[i].removeAttribute('aria-current');
         }
       }
-      function renderAll() {
+      // resetMobile=false keeps the reader on the same story when the feed auto-refreshes.
+      function renderAll(resetMobile) {
         var items = view();
         renderHero(items);
         renderChips();
         renderGrid();
         renderSources();
         renderMobileCats();
-        renderMobile(mobileItems());
+        renderMobile(mobileItems(), resetMobile !== false);
         updateNav();
         updateStatus();
       }
       function setCat(c) {
         state.cat = c;
         state.shown = PAGE;
-        state.mobIdx = 0;
         try { history.replaceState(null, '', c === 'All' ? location.pathname : '#' + c.toLowerCase()); } catch (e) {}
         renderAll();
       }
@@ -617,11 +684,12 @@
           .then(function (data) {
             var fresh = data.items || [];
             var changed = !state.items.length || fresh[0].id !== state.items[0].id || fresh.length !== state.items.length;
+            var first = !state.items.length;
             state.items = fresh;
             state.updatedAt = data.updatedAt || Date.now();
             state.failed = false;
             state.loaded = true;
-            if (changed) renderAll(); else updateStatus();
+            if (changed) renderAll(first); else updateStatus();
           })
           .catch(function () {
             state.failed = true;
@@ -647,20 +715,6 @@
         });
       });
 
-      $('next-story-btn').addEventListener('click', function () {
-        var items = mobileItems();
-        if (!items.length) { if (state.failed) load(); else setCat('All'); return; }
-        state.mobIdx = (state.mobIdx + 1) % items.length;
-        renderMobile(items);
-        window.scrollTo({ top: 0 });
-      });
-      $('share-btn').addEventListener('click', function () {
-        var items = mobileItems();
-        if (!items.length) return;
-        var it = items[state.mobIdx % items.length];
-        if (navigator.share) navigator.share({ title: it.title, text: it.summary, url: it.url }).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(it.title + ' — ' + it.url).catch(function () {});
-      });
 
       function syncThemeIcons() {
         var dark = document.documentElement.classList.contains('dark');

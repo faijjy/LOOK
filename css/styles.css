@@ -7,14 +7,14 @@
   --card: #FFFFFF;
   --card-elevated: #FFFFFF;
   --text: #0F172A;
-  --text-secondary: #64748B;
+  --text-secondary: #475569;
   --border: #E2E8F0;
   --brand: #4F46E5;
   --brand-hover: #4338CA;
-  --positive: #15803D;
+  --positive: #166534;
   --negative: #B91C1C;
-  --warning: #B45309;
-  --neutral: #64748B;
+  --warning: #92400E;
+  --neutral: #475569;
   --shadow: none;
   --shadow-md: none;
   --radius-card: 10px;
@@ -737,7 +737,7 @@ body > .site-footer {
   color: var(--text-secondary);
   max-width: 240px;
 }
-.footer-col h4 {
+.footer-col h3 {
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;

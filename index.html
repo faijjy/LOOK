@@ -1,528 +1,521 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOOK — Crypto at a glance</title>
-  <meta name="description" content="Understand what's happening across the crypto market in about 60 seconds — news, prices, events, sentiment and market intelligence." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%272%27 fill=%27%23FAD02C%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-family=%27Georgia,serif%27 font-size=%2722%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%231A1C1D%27%3EL%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#FAD02C" />
+  <meta name="description" content="LookCrypto: crisp 60-second cryptocurrency news summaries from leading publishers." />
+  <title>LookCrypto — Independent Cryptocurrency News</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    /* LookCrypto Editorial design system (from Stitch export) */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent-yellow': '#FAD02C',
+            'on-accent-yellow': '#1A1C1D',
+            'gain': '#0E7A4D',
+            'loss': '#BA1A1A',
+            'light-secondary': '#5D5E60',
+            'light-background': '#F9F9FA',
+            'light-surface-dim': '#DADADB',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F3F4',
+            'light-surface-container': '#EEEEEF',
+            'light-surface-container-high': '#E8E8E9',
+            'light-on-surface': '#1A1C1D',
+            'light-on-surface-variant': '#4D4633',
+            'light-outline-variant': '#D0C6AC',
+            'light-inverse-primary': '#EBC31A'
+          },
+          borderRadius: { none: '0px', sm: '2px', DEFAULT: '4px', md: '6px', lg: '8px', full: '9999px' },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
+            'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px'
+          },
+          fontFamily: {
+            display: ['"Source Serif 4"', 'serif'],
+            headline: ['"Source Serif 4"', 'serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Manrope"', 'sans-serif'],
+            label: ['"Manrope"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }]
+          },
+          transitionDuration: { 'state-change': '120ms' },
+          transitionTimingFunction: { 'state-change': 'ease-out' }
+        }
+      }
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+    [hidden] { display:none !important; }
+  </style>
 </head>
-<body>
-  <div class="demo-banner">
-    <strong>DEMO DATA</strong> — Market figures and examples are prototype samples until live providers are connected.
+
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+
+  <!-- ===================================================== -->
+  <!-- DESKTOP / TABLET (md and up)                          -->
+  <!-- ===================================================== -->
+  <div class="hidden md:flex min-h-screen flex-col">
+
+    <!-- Masthead & primary navigation -->
+    <header class="border-b border-light-on-surface bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container-high gap-gutter-md">
+          <a href="index.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 bg-accent-yellow text-on-accent-yellow font-display text-headline-sm rounded-sm">L</span>
+            <span class="font-display text-headline-md text-light-on-surface tracking-tight">LookCrypto</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="portfolio.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs border border-light-surface-container-high text-light-on-surface font-label text-label-md rounded-sm hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+              <span>Saved</span>
+            </a>
+            <a href="community.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-md rounded-sm hover:bg-light-inverse-primary">
+              <span>Writer Desk</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Primary sections" class="flex items-center gap-gutter-lg py-gutter-sm overflow-x-auto">
+          <a href="index.html" aria-current="page" class="py-gutter-xs border-b-2 border-accent-yellow font-label text-label-lg text-light-on-surface whitespace-nowrap">Home</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Bitcoin</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Ethereum</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Altcoins</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">DeFi</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Web3</a>
+          <a href="news.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Regulation</a>
+          <a href="markets.html" class="py-gutter-xs border-b-2 border-transparent hover:border-light-on-surface font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap transition-colors duration-state-change">Markets</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Compact price ticker -->
+    <section aria-label="Cryptocurrency prices" class="bg-light-surface-container-low border-b border-light-surface-container-high">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between gap-gutter-lg py-gutter-sm overflow-x-auto">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">BTC</span>
+              <span class="font-mono text-mono-sm tabular-nums">$98,420.50</span>
+              <span class="font-mono text-mono-sm text-gain tabular-nums">+2.84%</span>
+            </div>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">ETH</span>
+              <span class="font-mono text-mono-sm tabular-nums">$3,642.10</span>
+              <span class="font-mono text-mono-sm text-gain tabular-nums">+1.92%</span>
+            </div>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">SOL</span>
+              <span class="font-mono text-mono-sm tabular-nums">$218.45</span>
+              <span class="font-mono text-mono-sm text-gain tabular-nums">+4.15%</span>
+            </div>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">XRP</span>
+              <span class="font-mono text-mono-sm tabular-nums">$2.41</span>
+              <span class="font-mono text-mono-sm text-loss tabular-nums">-0.62%</span>
+            </div>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">ADA</span>
+              <span class="font-mono text-mono-sm tabular-nums">$1.08</span>
+              <span class="font-mono text-mono-sm text-gain tabular-nums">+1.44%</span>
+            </div>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <div class="flex items-center gap-gutter-sm whitespace-nowrap">
+              <span class="font-mono text-mono-sm">LINK</span>
+              <span class="font-mono text-mono-sm tabular-nums">$26.80</span>
+              <span class="font-mono text-mono-sm text-gain tabular-nums">+3.20%</span>
+            </div>
+          </div>
+          <a href="markets.html" class="hidden lg:inline-flex items-center font-label text-label-md text-light-on-surface hover:underline whitespace-nowrap">Full markets →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main editorial grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+        <!-- Left 8 columns: featured + latest summaries -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Featured story -->
+          <article class="border-b border-light-on-surface pb-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+            <a href="news.html" aria-hidden="true" tabindex="-1" class="md:col-span-5 block aspect-video w-full overflow-hidden rounded-sm bg-light-surface-container-low">
+              <img src="img/btc-etf.jpg" alt="Neoclassical facade of a major financial exchange building in morning daylight" width="640" height="360" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+            </a>
+            <div class="md:col-span-7 flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-md uppercase rounded-sm">Bitcoin</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Via Financial Times</span>
+                <span class="text-light-on-surface-variant" aria-hidden="true">·</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18m ago</span>
+              </div>
+              <a href="news.html" class="group">
+                <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface group-hover:underline text-balance">Spot Bitcoin ETFs record $1.4B in weekly inflows</h1>
+              </a>
+              <p class="font-body text-body-md text-light-secondary text-pretty">US-listed spot Bitcoin funds hit their highest weekly inflow since October, led by pension and sovereign wealth allocations during year-end rebalancing.</p>
+              <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">35-word summary</span>
+                <a href="news.html" class="shrink-0 inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline">
+                  <span>Read brief</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Latest summaries -->
+          <section aria-labelledby="latest-news-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-surface-container-high pb-gutter-xs">
+              <h2 id="latest-news-heading" class="font-headline text-headline-sm text-light-on-surface">Latest Summaries</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Quick read</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-surface-container-high">
+
+              <article class="py-gutter-md flex flex-col sm:flex-row items-start gap-gutter-md">
+                <a href="news.html" aria-hidden="true" tabindex="-1" class="w-full sm:w-44 shrink-0 block aspect-video overflow-hidden rounded-sm bg-light-surface-container-low">
+                  <img src="img/eth-pectra.jpg" alt="White-lit enterprise server racks in a minimalist data center" width="352" height="198" loading="lazy" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+                </a>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-sm uppercase rounded-sm">Ethereum</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Via CoinDesk</span>
+                    <span class="text-light-on-surface-variant" aria-hidden="true">·</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">42m ago</span>
+                  </div>
+                  <a href="news.html" class="group"><h3 class="font-headline text-headline-sm text-light-on-surface group-hover:underline text-balance">Ethereum devs lock testnet dates for Pectra validator upgrade</h3></a>
+                  <p class="font-body text-body-md text-light-secondary text-pretty">Client teams finalized Holesky and Sepolia fork dates, bringing higher validator balance caps and account-abstraction opcodes ahead of Q1 mainnet.</p>
+                </div>
+              </article>
+
+              <article class="py-gutter-md flex flex-col sm:flex-row items-start gap-gutter-md">
+                <a href="news.html" aria-hidden="true" tabindex="-1" class="w-full sm:w-44 shrink-0 block aspect-video overflow-hidden rounded-sm bg-light-surface-container-low">
+                  <img src="img/eu-mica.jpg" alt="European legislative hearing room with oak desks and microphones" width="352" height="198" loading="lazy" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+                </a>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-sm uppercase rounded-sm">Regulation</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Via Reuters</span>
+                    <span class="text-light-on-surface-variant" aria-hidden="true">·</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1h ago</span>
+                  </div>
+                  <a href="news.html" class="group"><h3 class="font-headline text-headline-sm text-light-on-surface group-hover:underline text-balance">EU banking authority finalizes MiCA stablecoin reserve rules</h3></a>
+                  <p class="font-body text-body-md text-light-secondary text-pretty">Euro-pegged token issuers must hold at least 60% of backing reserves in segregated tier-one banks starting next quarter, Brussels regulators confirmed.</p>
+                </div>
+              </article>
+
+              <article class="py-gutter-md flex flex-col sm:flex-row items-start gap-gutter-md">
+                <a href="news.html" aria-hidden="true" tabindex="-1" class="w-full sm:w-44 shrink-0 block aspect-video overflow-hidden rounded-sm bg-light-surface-container-low">
+                  <img src="img/defi-lending.jpg" alt="Concrete and glass central bank atrium in natural daylight" width="352" height="198" loading="lazy" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+                </a>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-sm uppercase rounded-sm">DeFi</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Via Bloomberg</span>
+                    <span class="text-light-on-surface-variant" aria-hidden="true">·</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2h ago</span>
+                  </div>
+                  <a href="news.html" class="group"><h3 class="font-headline text-headline-sm text-light-on-surface group-hover:underline text-balance">DeFi lending protocols top $48B in active collateral</h3></a>
+                  <p class="font-body text-body-md text-light-secondary text-pretty">On-chain money markets held USDC borrowing rates near 5.2% APR, boosted by tokenized Treasury vaults and institutional basis trades.</p>
+                </div>
+              </article>
+
+              <article class="py-gutter-md flex flex-col sm:flex-row items-start gap-gutter-md">
+                <a href="news.html" aria-hidden="true" tabindex="-1" class="w-full sm:w-44 shrink-0 block aspect-video overflow-hidden rounded-sm bg-light-surface-container-low">
+                  <img src="img/sol-firedancer.jpg" alt="Matte black smartphone showing a minimal line chart on a white stone desk" width="352" height="198" loading="lazy" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+                </a>
+                <div class="flex-1 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-label text-label-sm uppercase rounded-sm">Altcoins</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Via The Block</span>
+                    <span class="text-light-on-surface-variant" aria-hidden="true">·</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3h ago</span>
+                  </div>
+                  <a href="news.html" class="group"><h3 class="font-headline text-headline-sm text-light-on-surface group-hover:underline text-balance">Solana Firedancer client clears security audit before mainnet</h3></a>
+                  <p class="font-body text-body-md text-light-secondary text-pretty">The independent validator implementation passed two formal verification reviews with zero critical consensus bugs, advancing multi-client diversity.</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 4 columns: trending + popular markets -->
+        <aside class="lg:col-span-4 lg:border-l lg:border-light-surface-container-high lg:pl-gutter-xl flex flex-col gap-gutter-xl">
+
+          <section aria-labelledby="trending-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-on-surface pb-gutter-sm">
+              <h2 id="trending-heading" class="font-headline text-headline-sm text-light-on-surface">Trending News</h2>
+              <span class="w-2.5 h-2.5 bg-accent-yellow rounded-full" aria-hidden="true"></span>
+            </div>
+            <ol class="flex flex-col divide-y divide-light-surface-container-high">
+              <li class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 bg-light-on-surface text-light-surface-container-lowest font-mono text-mono-sm tabular-nums rounded-sm">1</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <a href="news.html" class="font-title text-title-md text-light-on-surface hover:underline text-balance">Spot Bitcoin ETFs record $1.4B in weekly inflows as institutional desks rebalance</a>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Bitcoin · 18m ago</span>
+                </div>
+              </li>
+              <li class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums rounded-sm">2</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <a href="news.html" class="font-title text-title-md text-light-on-surface hover:underline text-balance">Nordic hydroelectric miners expand grid-balancing capacity for winter demand</a>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Bitcoin · 4h ago</span>
+                </div>
+              </li>
+              <li class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums rounded-sm">3</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <a href="news.html" class="font-title text-title-md text-light-on-surface hover:underline text-balance">European banking authority finalizes stablecoin reserve rules under MiCA</a>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Regulation · 1h ago</span>
+                </div>
+              </li>
+              <li class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="shrink-0 inline-flex items-center justify-center w-6 h-6 bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums rounded-sm">4</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <a href="news.html" class="font-title text-title-md text-light-on-surface hover:underline text-balance">Layer-2 settlement fees drop 38% following blob capacity increase</a>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Ethereum · 5h ago</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section aria-labelledby="popular-crypto-heading" class="bg-light-surface-container-low border border-light-surface-container-high rounded p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-surface-container-high pb-gutter-sm">
+              <h2 id="popular-crypto-heading" class="font-headline text-headline-sm text-light-on-surface">Popular Markets</h2>
+              <a href="markets.html" class="font-label text-label-md text-light-on-surface hover:underline">View all →</a>
+            </div>
+            <div class="flex flex-col divide-y divide-light-surface-container-high">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col"><span class="font-title text-title-md">Bitcoin</span><span class="font-mono text-mono-sm text-light-on-surface-variant">BTC</span></div>
+                <div class="text-right flex flex-col"><span class="font-mono text-mono-md tabular-nums">$98,420.50</span><span class="font-mono text-mono-sm text-gain tabular-nums">+2.84%</span></div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col"><span class="font-title text-title-md">Ethereum</span><span class="font-mono text-mono-sm text-light-on-surface-variant">ETH</span></div>
+                <div class="text-right flex flex-col"><span class="font-mono text-mono-md tabular-nums">$3,642.10</span><span class="font-mono text-mono-sm text-gain tabular-nums">+1.92%</span></div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col"><span class="font-title text-title-md">Solana</span><span class="font-mono text-mono-sm text-light-on-surface-variant">SOL</span></div>
+                <div class="text-right flex flex-col"><span class="font-mono text-mono-md tabular-nums">$218.45</span><span class="font-mono text-mono-sm text-gain tabular-nums">+4.15%</span></div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col"><span class="font-title text-title-md">XRP</span><span class="font-mono text-mono-sm text-light-on-surface-variant">XRP</span></div>
+                <div class="text-right flex flex-col"><span class="font-mono text-mono-md tabular-nums">$2.41</span><span class="font-mono text-mono-sm text-loss tabular-nums">-0.62%</span></div>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col"><span class="font-title text-title-md">Cardano</span><span class="font-mono text-mono-sm text-light-on-surface-variant">ADA</span></div>
+                <div class="text-right flex flex-col"><span class="font-mono text-mono-md tabular-nums">$1.08</span><span class="font-mono text-mono-sm text-gain tabular-nums">+1.44%</span></div>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-on-surface bg-light-surface-container-low mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-6 h-6 bg-accent-yellow text-on-accent-yellow font-display text-title-md rounded-sm">L</span>
+              <span class="font-display text-headline-sm text-light-on-surface">LookCrypto</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Crisp 60-second cryptocurrency news summaries from leading publishers.</p>
+          </div>
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="news.html" class="font-label text-label-md text-light-on-surface hover:underline">News</a>
+            <a href="markets.html" class="font-label text-label-md text-light-on-surface hover:underline">Markets</a>
+            <a href="learn.html" class="font-label text-label-md text-light-on-surface hover:underline">Learn</a>
+            <a href="community.html" class="font-label text-label-md text-light-on-surface hover:underline">Community</a>
+          </nav>
+        </div>
+        <div class="pt-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 LookCrypto Media. All rights reserved.</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Sample data — prices and stories are illustrative</span>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <header class="site-header">
-    <div class="container nav">
-      <a href="index.html" class="logo">LOOK<span>.</span></a>
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="index.html" class="active">Home</a>
-        <a href="news.html">News</a>
-        <a href="markets.html">Markets</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="events.html">Events</a>
-        <a href="community.html">Community</a>
-        <a href="learn.html">Learn</a>
-        <a href="ai.html">AI</a>
-        <a href="india.html">India</a>
+  <!-- ===================================================== -->
+  <!-- MOBILE (below md): single-card swipe-style feed       -->
+  <!-- ===================================================== -->
+  <div class="md:hidden min-h-[100dvh] flex flex-col bg-light-surface-container-lowest">
+
+    <header class="bg-light-surface-container-lowest border-b border-light-surface-container-high px-gutter-md py-gutter-sm">
+      <nav aria-label="Feed categories" class="flex items-center gap-gutter-lg overflow-x-auto">
+        <a href="index.html" aria-current="page" class="py-gutter-xs border-b-2 border-accent-yellow font-label text-label-lg text-light-on-surface whitespace-nowrap">My Feed</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">Bitcoin</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">Ethereum</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">Altcoins</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">DeFi</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">Web3</a>
+        <a href="news.html" class="py-gutter-xs font-label text-label-lg text-light-secondary whitespace-nowrap">Regulation</a>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button class="icon-btn" type="button" aria-label="Search" title="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </button>
-        <button class="icon-btn" type="button" aria-label="Watchlist" title="Watchlist">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </button>
-        <button class="icon-btn" type="button" aria-label="Notifications" title="Notifications">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </button>
-        <a href="portfolio.html" class="btn btn-primary"><span class="btn-label">Sign in</span></a>
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <h1>Market snapshot</h1>
-        <p class="hero-sub">What moved, why it may be moving, and what to watch — without leaving this page.</p>
-      </div>
-    </section>
+    <main class="flex-1 flex flex-col">
 
-    <!-- Market overview -->
-    <section class="section" id="overview" aria-labelledby="overview-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="overview-heading">Market overview <span class="demo-tag">Demo</span></h2>
-          <span class="link-more" style="color:var(--text-secondary);font-size:12px;">Updated just now · Delayed label applies in live mode</span>
-        </div>
-        <div class="overview-grid">
-          <article class="card stat-card">
-            <div class="stat-label">Total market cap</div>
-            <div class="stat-value">$2.41T</div>
-            <div class="stat-change up">▲ 1.8% (24H)</div>
-          </article>
-          <article class="card stat-card">
-            <div class="stat-label">24H volume</div>
-            <div class="stat-value">$98.4B</div>
-            <div class="stat-change down">▼ 4.2%</div>
-          </article>
-          <article class="card stat-card">
-            <div class="stat-label">BTC dominance</div>
-            <div class="stat-value">54.2%</div>
-            <div class="stat-change flat">— 0.1%</div>
-          </article>
-          <article class="card stat-card">
-            <div class="stat-label">Fear &amp; Greed</div>
-            <div class="stat-value">62</div>
-            <div class="stat-change up">Greed</div>
-          </article>
-          <article class="card stat-card">
-            <div class="stat-label">Market sentiment</div>
-            <div class="stat-value" style="color:var(--positive)">Bullish</div>
-            <div class="stat-change flat">Indicator · not advice</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Major assets -->
-    <section class="section" aria-labelledby="assets-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="assets-heading">Major assets</h2>
-          <a class="link-more" href="markets.html">View markets →</a>
-        </div>
-        <div class="asset-grid">
-          <a href="markets.html" class="card asset-card">
-            <div class="asset-top">
-              <div class="asset-icon btc">₿</div>
-              <div>
-                <div class="asset-name">Bitcoin</div>
-                <div class="asset-sym">BTC</div>
-              </div>
-            </div>
-            <div class="asset-price">$67,842</div>
-            <div class="asset-meta">
-              <span class="up">▲ 2.4%</span>
-              <span>Vol $28.1B</span>
-            </div>
-          </a>
-          <a href="markets.html" class="card asset-card">
-            <div class="asset-top">
-              <div class="asset-icon eth">Ξ</div>
-              <div>
-                <div class="asset-name">Ethereum</div>
-                <div class="asset-sym">ETH</div>
-              </div>
-            </div>
-            <div class="asset-price">$3,412</div>
-            <div class="asset-meta">
-              <span class="up">▲ 1.6%</span>
-              <span>Vol $12.4B</span>
-            </div>
-          </a>
-          <a href="markets.html" class="card asset-card">
-            <div class="asset-top">
-              <div class="asset-icon sol">S</div>
-              <div>
-                <div class="asset-name">Solana</div>
-                <div class="asset-sym">SOL</div>
-              </div>
-            </div>
-            <div class="asset-price">$148.20</div>
-            <div class="asset-meta">
-              <span class="up">▲ 5.1%</span>
-              <span>Vol $3.8B</span>
-            </div>
-          </a>
-          <a href="markets.html" class="card asset-card">
-            <div class="asset-top">
-              <div class="asset-icon xrp">✕</div>
-              <div>
-                <div class="asset-name">XRP</div>
-                <div class="asset-sym">XRP</div>
-              </div>
-            </div>
-            <div class="asset-price">$0.62</div>
-            <div class="asset-meta">
-              <span class="down">▼ 1.2%</span>
-              <span>Vol $1.9B</span>
-            </div>
+      <!-- Media header with price chip + story counter -->
+      <div class="relative w-full aspect-video bg-light-surface-container-low overflow-hidden">
+        <img id="card-image" src="img/btc-etf.jpg" alt="Neoclassical facade of a major financial exchange building in morning daylight" width="640" height="360" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'" />
+        <div class="absolute top-gutter-sm right-gutter-sm flex items-center gap-gutter-xs">
+          <a id="card-open" href="news.html" aria-label="Open full brief" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-on-surface text-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <!-- Market movers -->
-    <section class="section" aria-labelledby="movers-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="movers-heading">Market movers <span class="demo-tag">Demo</span></h2>
-          <a class="link-more" href="markets.html">Full list →</a>
+        <div class="absolute bottom-gutter-sm inset-x-gutter-md flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs bg-accent-yellow text-on-accent-yellow font-mono text-mono-sm tabular-nums rounded-sm">BTC $98,420 (+2.8%)</span>
+          <span id="story-counter" class="px-gutter-sm py-gutter-xs bg-light-on-surface text-light-surface-container-lowest font-mono text-mono-sm tabular-nums rounded-full">1 / 5</span>
         </div>
-        <div class="movers-grid">
-          <div class="card">
-            <div class="mover-list">
-              <h3>Top gainers</h3>
-              <a class="mover-row" href="markets.html"><span class="sym">RENDER</span><span class="pct up">+18.4%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">INJ</span><span class="pct up">+12.1%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">FET</span><span class="pct up">+9.7%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">NEAR</span><span class="pct up">+7.3%</span></a>
-            </div>
+      </div>
+
+      <!-- Summary body -->
+      <article class="flex-1 px-gutter-md pt-gutter-md pb-gutter-md flex flex-col gap-gutter-md bg-light-surface-container-lowest" aria-live="polite">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-surface-container-high rounded-full">
+            <span class="inline-flex items-center justify-center w-4 h-4 bg-accent-yellow text-on-accent-yellow font-display text-label-sm rounded-sm">L</span>
+            <span class="font-label text-label-sm text-light-on-surface">LookCrypto</span>
           </div>
-          <div class="card">
-            <div class="mover-list">
-              <h3>Top losers</h3>
-              <a class="mover-row" href="markets.html"><span class="sym">WIF</span><span class="pct down">−11.2%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">PEPE</span><span class="pct down">−8.6%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">DOGE</span><span class="pct down">−4.9%</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">BONK</span><span class="pct down">−4.1%</span></a>
-            </div>
-          </div>
-          <div class="card">
-            <div class="mover-list">
-              <h3>Trending</h3>
-              <a class="mover-row" href="markets.html"><span class="sym">BTC</span><span class="pct flat">Most watched</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">SOL</span><span class="pct flat">Volume surge</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">ETH</span><span class="pct flat">Most news</span></a>
-              <a class="mover-row" href="markets.html"><span class="sym">TON</span><span class="pct flat">Most searched</span></a>
-            </div>
+          <div class="flex items-center gap-gutter-md">
+            <a href="portfolio.html" aria-label="Saved summaries" class="text-light-on-surface hover:text-light-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+            </a>
+            <button type="button" id="share-btn" aria-label="Share summary" class="text-light-on-surface hover:text-light-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Intelligence + Why moving + Sentiment -->
-    <section class="section" aria-labelledby="intel-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="intel-heading">Crypto intelligence <span class="demo-tag">Demo</span></h2>
-          <a class="link-more" href="news.html">All news →</a>
-        </div>
-        <div class="intel-layout">
-          <div class="news-stack">
-            <article class="card news-card">
-              <div class="news-meta">
-                <span class="badge badge-bullish">Bullish</span>
-                <span class="coin-chip">BTC</span>
-                <span class="coin-chip">ETF</span>
-                <span>CoinDesk · 2h ago</span>
-              </div>
-              <h3>Spot Bitcoin ETFs record strongest weekly inflows since March</h3>
-              <p class="news-summary">U.S. spot Bitcoin ETFs reportedly saw elevated weekly net inflows, with several products attracting fresh capital amid steadier institutional demand. Analysts noted improving liquidity and renewed interest after recent volatility cooled. Flows remain sensitive to rates and risk sentiment; the story is based on reported fund data, not a guarantee of continued buying.</p>
-              <div class="why-matters">
-                <strong>Why it matters</strong>
-                Sustained ETF demand can support BTC liquidity and price discovery, though inflows can reverse quickly with macro shifts.
-              </div>
-              <div class="news-actions">
-                <a class="btn btn-ghost" href="news.html">Read original →</a>
-                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
-              </div>
-            </article>
+        <h1 id="card-headline" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Spot Bitcoin ETFs record $1.4B in weekly inflows as institutional desks rebalance</h1>
 
-            <article class="card news-card">
-              <div class="news-meta">
-                <span class="badge badge-neutral">Neutral</span>
-                <span class="coin-chip">ETH</span>
-                <span class="coin-chip">L2</span>
-                <span>The Block · 5h ago</span>
-              </div>
-              <h3>Ethereum Layer-2 activity rises as fee competition intensifies</h3>
-              <p class="news-summary">Several Ethereum Layer-2 networks reported higher transaction counts this week as users sought lower fees. Competition among rollups appears to be pressuring fee markets and shifting some DeFi volume off mainnet. Impact on ETH itself is mixed: more L2 usage can support ecosystem growth while reducing near-term mainnet fee revenue.</p>
-              <div class="why-matters">
-                <strong>Why it matters</strong>
-                L2 growth shapes where users trade and build — useful context for ETH and related ecosystem tokens.
-              </div>
-              <div class="news-actions">
-                <a class="btn btn-ghost" href="news.html">Read original →</a>
-                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
-              </div>
-            </article>
+        <p id="card-summary" class="font-body text-body-lg text-light-secondary text-pretty">US-listed spot Bitcoin exchange-traded funds attracted $1.42 billion in net inflows over five consecutive sessions, marking their strongest week since October. Custody disclosures indicate pension funds and sovereign advisory desks accounted for 38% of new allocations as year-end portfolio rebalancing accelerated across major regulated venues.</p>
 
-            <article class="card news-card">
-              <div class="news-meta">
-                <span class="badge badge-bearish">Bearish</span>
-                <span class="coin-chip">REG</span>
-                <span class="coin-chip">INDIA</span>
-                <span>LOOK India · 8h ago</span>
-              </div>
-              <h3>India tax and compliance chatter weighs on local trading sentiment</h3>
-              <p class="news-summary">Market commentary in India focused on ongoing tax treatment and exchange compliance expectations. Traders described cautious positioning ahead of any fresh regulatory clarity. This is a sentiment read from public discussion and secondary reporting — not an official policy change announcement.</p>
-              <div class="why-matters">
-                <strong>Why it matters</strong>
-                Local regulation and tax rules can affect INR liquidity, exchange volumes and retail participation on LOOK India.
-              </div>
-              <div class="news-actions">
-                <a class="btn btn-ghost" href="india.html">LOOK India →</a>
-                <button class="btn btn-ghost" type="button" data-explain>Explain like I'm new</button>
-              </div>
-            </article>
-          </div>
+        <div class="mt-auto pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <span id="card-meta" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">18m ago · Via Financial Times</span>
+          <a id="card-source" href="news.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:underline">
+            <span>Full source</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </article>
 
-          <aside class="side-stack">
-            <div class="card side-card">
-              <h3>Why is Bitcoin moving?</h3>
-              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.85rem;">Possible drivers — market appears to be reacting to a mix of flows and macro cues.</p>
-              <div class="driver-list">
-                <div class="driver">
-                  <div class="driver-label">ETF flows</div>
-                  Reported weekly inflows into spot BTC ETFs may be supporting risk appetite.
-                </div>
-                <div class="driver">
-                  <div class="driver-label">Macro</div>
-                  Softer yields and steadier equity risk appetite often correlate with crypto bids.
-                </div>
-                <div class="driver">
-                  <div class="driver-label">Volume</div>
-                  Spot and derivatives volume picked up during the Asian session.
-                </div>
-                <div class="driver">
-                  <div class="driver-label">News</div>
-                  Institutional and ETF headlines dominated coverage in the last 24 hours.
-                </div>
-              </div>
-              <p class="caution">Interpretation only. A single factor rarely explains price action with certainty.</p>
-            </div>
+      <!-- Next story teaser -->
+      <button type="button" id="next-story-btn" class="w-full text-left bg-light-surface-container-low border-t border-light-surface-container-high px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+        <span class="flex flex-col gap-gutter-xs">
+          <span id="next-story-title" class="font-title text-title-md text-light-on-surface text-balance">Ethereum devs lock testnet dates for Pectra validator upgrade</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Tap for next 60-second summary</span>
+        </span>
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface shrink-0" aria-hidden="true">keyboard_arrow_up</span>
+      </button>
+    </main>
 
-            <div class="card side-card">
-              <h3>Market sentiment</h3>
-              <div class="sentiment-score up">62</div>
-              <div style="font-size:13px;font-weight:600;color:var(--positive);margin-bottom:0.25rem;">Mildly bullish</div>
-              <div class="sentiment-meter">
-                <div class="sentiment-bar"><div class="sentiment-needle" style="left:62%"></div></div>
-                <div class="sentiment-labels"><span>Bearish</span><span>Neutral</span><span>Bullish</span></div>
-              </div>
-              <div class="sentiment-factors">
-                <div class="factor"><span>Price action</span><span class="up">Positive</span></div>
-                <div class="factor"><span>News sentiment</span><span class="up">Constructive</span></div>
-                <div class="factor"><span>Fear &amp; Greed</span><span>62 · Greed</span></div>
-                <div class="factor"><span>ETF flows</span><span class="up">Inflows</span></div>
-                <div class="factor"><span>Social</span><span class="flat">Mixed</span></div>
-              </div>
-              <p class="caution">Sentiment is an indicator, not financial advice.</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+    <!-- 3-icon bottom navigation -->
+    <nav aria-label="Primary mobile navigation" class="sticky bottom-0 bg-light-surface-container-lowest border-t border-light-on-surface px-gutter-xl py-gutter-sm flex items-center justify-between">
+      <a href="markets.html" aria-label="Markets" class="inline-flex items-center justify-center w-10 h-8 text-light-secondary hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">show_chart</span>
+      </a>
+      <a href="index.html" aria-current="page" aria-label="Home feed" class="inline-flex items-center justify-center w-10 h-8 bg-accent-yellow text-on-accent-yellow rounded-sm">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+      </a>
+      <a href="portfolio.html" aria-label="Saved summaries" class="inline-flex items-center justify-center w-10 h-8 text-light-secondary hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark</span>
+      </a>
+    </nav>
+  </div>
 
-    <!-- Events -->
-    <section class="section" aria-labelledby="events-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="events-heading">Upcoming events <span class="demo-tag">Demo</span></h2>
-          <a class="link-more" href="events.html">All events →</a>
-        </div>
-        <div class="events-grid">
-          <article class="card event-card">
-            <span class="event-cat">Token unlock</span>
-            <div class="event-date">Sep 4 · 14:00 UTC</div>
-            <h3>Arbitrum team unlock window</h3>
-            <p class="event-desc">Scheduled vesting release — watch for circulating supply impact around the window.</p>
-          </article>
-          <article class="card event-card">
-            <span class="event-cat">Conference</span>
-            <div class="event-date">Sep 12–14 · Singapore</div>
-            <h3>TOKEN2049 Singapore</h3>
-            <p class="event-desc">Major Asia crypto conference — listings, product launches and founder panels often cluster here.</p>
-          </article>
-          <article class="card event-card">
-            <span class="event-cat">India · Meetup</span>
-            <div class="event-date">Sep 8 · Bengaluru</div>
-            <h3>Web3 builders meetup — Bengaluru</h3>
-            <p class="event-desc">Community event covering startups, regulation talk and local founder updates.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <script>
+    (function () {
+      var stories = [
+        { image: 'img/btc-etf.jpg', alt: 'Neoclassical facade of a major financial exchange building in morning daylight',
+          headline: 'Spot Bitcoin ETFs record $1.4B in weekly inflows as institutional desks rebalance',
+          summary: 'US-listed spot Bitcoin exchange-traded funds attracted $1.42 billion in net inflows over five consecutive sessions, marking their strongest week since October. Custody disclosures indicate pension funds and sovereign advisory desks accounted for 38% of new allocations as year-end portfolio rebalancing accelerated across major regulated venues.',
+          meta: '18m ago · Via Financial Times' },
+        { image: 'img/eth-pectra.jpg', alt: 'White-lit enterprise server racks in a minimalist data center',
+          headline: 'Ethereum devs lock testnet dates for Pectra validator upgrade',
+          summary: 'Core client teams finalized activation dates for the Holesky and Sepolia testnets ahead of the Q1 Pectra mainnet upgrade. The release raises maximum effective validator balances and introduces account-abstraction opcodes designed to simplify wallet recovery and gas sponsorship for everyday users.',
+          meta: '42m ago · Via CoinDesk' },
+        { image: 'img/eu-mica.jpg', alt: 'European legislative hearing room with oak desks and microphones',
+          headline: 'EU banking authority finalizes MiCA stablecoin reserve rules',
+          summary: 'Euro-pegged stablecoin issuers operating in the European Union must hold at least 60% of backing reserves in segregated tier-one commercial banks starting next quarter. Regulators in Brussels confirmed the liquidity thresholds apply to all significant asset-referenced tokens.',
+          meta: '1h ago · Via Reuters' },
+        { image: 'img/defi-lending.jpg', alt: 'Concrete and glass central bank atrium in natural daylight',
+          headline: 'DeFi lending protocols top $48B in active collateral',
+          summary: 'Active collateral across on-chain lending protocols has topped $48 billion. Money markets held USDC borrowing rates near 5.2% APR, boosted by tokenized Treasury vaults and institutional basis trades.',
+          meta: '2h ago · Via Bloomberg' },
+        { image: 'img/sol-firedancer.jpg', alt: 'Matte black smartphone showing a minimal line chart on a white stone desk',
+          headline: 'Solana Firedancer client clears security audit before mainnet',
+          summary: 'The independent Firedancer validator implementation passed two formal verification reviews with zero critical consensus bugs, advancing multi-client diversity on the Solana network ahead of its mainnet release.',
+          meta: '3h ago · Via The Block' }
+      ];
 
-    <!-- Whale activity -->
-    <section class="section" aria-labelledby="whales-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="whales-heading">Whale activity <span class="demo-tag">Demo</span></h2>
-        </div>
-        <div class="card whale-table-wrap">
-          <table class="whale-table">
-            <thead>
-              <tr>
-                <th>Asset</th>
-                <th>Amount</th>
-                <th>Est. value</th>
-                <th>From → To</th>
-                <th>Time</th>
-                <th>Interpretation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>BTC</strong></td>
-                <td>1,250 BTC</td>
-                <td>~$84.8M</td>
-                <td>Unknown → Exchange</td>
-                <td>41m ago</td>
-                <td class="interp">Possible deposit for selling or custody — intent unknown.</td>
-              </tr>
-              <tr>
-                <td><strong>ETH</strong></td>
-                <td>22,400 ETH</td>
-                <td>~$76.4M</td>
-                <td>Exchange → Unknown</td>
-                <td>2h ago</td>
-                <td class="interp">Withdrawal may suggest cold storage; not proof of accumulation.</td>
-              </tr>
-              <tr>
-                <td><strong>USDT</strong></td>
-                <td>50M USDT</td>
-                <td>~$50.0M</td>
-                <td>Treasury → Exchange</td>
-                <td>3h ago</td>
-                <td class="interp">Stablecoin move often precedes liquidity events — direction unclear.</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="caution" style="padding:0.75rem 0.75rem 0.25rem;">Do not treat a whale transfer as automatically bullish or bearish. A transaction alone does not prove intent.</p>
-        </div>
-      </div>
-    </section>
+      var idx = 0;
+      var $ = function (id) { return document.getElementById(id); };
+      var img = $('card-image');
 
-    <!-- Portfolio preview -->
-    <section class="section" aria-labelledby="portfolio-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="portfolio-heading">Portfolio preview <span class="demo-tag">Demo</span></h2>
-          <a class="link-more" href="portfolio.html">Open portfolio →</a>
-        </div>
-        <div class="portfolio-layout">
-          <div class="card pf-summary">
-            <div>
-              <div class="stat-label">Long Term · Total value</div>
-              <div class="pf-value">$24,680</div>
-              <div class="pf-change up">▲ $412 (1.7%) today</div>
-            </div>
-            <div class="pf-stats">
-              <div class="pf-stat">
-                <div class="lbl">24H</div>
-                <div class="val up">+1.7%</div>
-              </div>
-              <div class="pf-stat">
-                <div class="lbl">7D</div>
-                <div class="val up">+4.2%</div>
-              </div>
-              <div class="pf-stat">
-                <div class="lbl">30D</div>
-                <div class="val down">−2.1%</div>
-              </div>
-            </div>
-            <p style="font-size:12px;color:var(--text-secondary);">LOOK never asks for seed phrases or private keys. Manual tracking only in MVP.</p>
-          </div>
-          <div class="card">
-            <table class="holdings-table">
-              <thead>
-                <tr>
-                  <th>Asset</th>
-                  <th>Holdings</th>
-                  <th>Avg buy</th>
-                  <th>Value</th>
-                  <th>P&amp;L</th>
-                  <th>Alloc</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>BTC</strong></td>
-                  <td>0.18</td>
-                  <td>$58,200</td>
-                  <td>$12,211</td>
-                  <td class="up">+16.6%</td>
-                  <td>
-                    49%
-                    <div class="alloc-bar"><div class="alloc-fill" style="width:49%"></div></div>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ETH</strong></td>
-                  <td>2.4</td>
-                  <td>$2,890</td>
-                  <td>$8,189</td>
-                  <td class="up">+18.1%</td>
-                  <td>
-                    33%
-                    <div class="alloc-bar"><div class="alloc-fill" style="width:33%"></div></div>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>SOL</strong></td>
-                  <td>28</td>
-                  <td>$112</td>
-                  <td>$4,150</td>
-                  <td class="up">+32.3%</td>
-                  <td>
-                    17%
-                    <div class="alloc-bar"><div class="alloc-fill" style="width:17%"></div></div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      function render() {
+        var s = stories[idx];
+        var next = stories[(idx + 1) % stories.length];
+        img.style.visibility = 'visible';
+        img.alt = s.alt;
+        img.src = s.image;
+        $('card-headline').textContent = s.headline;
+        $('card-summary').textContent = s.summary;
+        $('card-meta').textContent = s.meta;
+        $('next-story-title').textContent = next.headline;
+        $('story-counter').textContent = (idx + 1) + ' / ' + stories.length;
+      }
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">LOOK<span>.</span></a>
-          <p>Crypto at a glance — intelligence that helps you understand the market in about 60 seconds.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <a href="news.html">News</a>
-          <a href="markets.html">Markets</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="events.html">Events</a>
-          <a href="ai.html">Ask Crypto</a>
-        </div>
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <a href="community.html">Community</a>
-          <a href="learn.html">Learn</a>
-          <a href="india.html">LOOK India</a>
-          <a href="markets.html">Watchlist</a>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="#">About</a>
-          <a href="#">Disclaimer</a>
-          <a href="#">Privacy</a>
-          <a href="#">Contact</a>
-        </div>
-      </div>
-      <p class="disclaimer">
-        LOOK is an information and research platform. Market data and AI-generated insights may be inaccurate or delayed and are not financial advice.
-        Figures on this prototype are sample/demo data unless connected to a live provider. Never share seed phrases or private keys with LOOK or any website.
-      </p>
-      <div class="footer-bottom">
-        <span>© 2026 LOOK · Crypto at a glance</span>
-        <span>Build for clarity. Build for trust. Build for scale.</span>
-      </div>
-    </div>
-  </footer>
+      $('next-story-btn').addEventListener('click', function () {
+        idx = (idx + 1) % stories.length;
+        render();
+        window.scrollTo({ top: 0 });
+      });
 
-  <script src="js/app.js"></script>
+      $('share-btn').addEventListener('click', function () {
+        var s = stories[idx];
+        if (navigator.share) {
+          navigator.share({ title: s.headline, text: s.summary, url: location.href }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(s.headline + ' — ' + location.href).catch(function () {});
+        }
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>

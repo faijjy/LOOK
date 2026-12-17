@@ -1,0 +1,13 @@
+{
+  "name": "look",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LookCrypto - crypto news, markets and tools. Static site + news API on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

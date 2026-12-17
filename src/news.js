@@ -1,7 +1,6 @@
 /**
- * /api/news — aggregates crypto headlines from public publisher RSS feeds.
- * Returns title, short excerpt-based summary, image, source, category and time.
- * Always links back to the original article. Cached at the edge for 5 minutes.
+ * News aggregation for /api/news: crypto headlines from public publisher RSS feeds, with images,
+ * categories and short summaries. Runs on Cloudflare Workers. Every story links to the original article.
  */
 
 const FEEDS = [
@@ -22,15 +21,14 @@ const SUMMARY_MIN_WORDS = 55;
 const SUMMARY_MAX_WORDS = 65;
 const BODY_MAX_CHARS = 2000; // article text kept per item as AI input
 
-/* Optional AI summaries via Groq (OpenAI-compatible API). Enabled when GROQ_API_KEY is set. */
-const GROQ_BASE_URL = process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+/* Optional AI summaries via Groq (OpenAI-compatible API). Enabled when the GROQ_API_KEY secret is set. */
+const DEFAULT_GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
+const DEFAULT_GROQ_MODEL = 'llama-3.1-8b-instant';
 const AI_TARGET_WORDS = 60;
 const AI_BATCH_SIZE = 5; // articles per request (keeps requests under free-tier token limits)
 const AI_CONCURRENCY = 3;
 const AI_BUDGET_MS = 12000; // stop starting new AI batches after this long; remaining items keep the RSS excerpt
 const AI_MIN_BODY_WORDS = 15; // skip articles with too little text to summarize honestly
-const aiCache = new Map(); // article id -> AI summary (survives while the serverless instance is warm)
 
 const CATEGORIES = [
   ['Regulation', /\b(sec|cftc|regulat\w*|lawsuit|court|ban|bill|senate|congress|mica|compliance|tax|legal|lawmakers?|treasury department|etf approval)\b/i],
@@ -196,7 +194,7 @@ async function fetchFeed(feed) {
     const res = await fetch(feed.url, {
       signal: ctrl.signal,
       headers: {
-        'user-agent': 'Mozilla/5.0 (compatible; LookCryptoBot/1.0; +https://look-henna.vercel.app)',
+        'user-agent': 'Mozilla/5.0 (compatible; LookCryptoBot/1.0)',
         accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5'
       }
     });
@@ -246,16 +244,16 @@ function limitWords(text, max) {
   return words.slice(0, max).join(' ').replace(/[,;:\-–—]+$/, '') + '…';
 }
 
-async function groqSummarizeBatch(batch, key) {
+async function groqSummarizeBatch(batch, cfg) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res = await fetch(GROQ_BASE_URL + '/chat/completions', {
+    const res = await fetch(cfg.baseUrl + '/chat/completions', {
       method: 'POST',
       signal: ctrl.signal,
-      headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+      headers: { authorization: 'Bearer ' + cfg.key, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: GROQ_MODEL,
+        model: cfg.model,
         temperature: 0.2,
         max_tokens: 160 * batch.length,
         response_format: { type: 'json_object' },
@@ -287,12 +285,14 @@ async function groqSummarizeBatch(batch, key) {
 }
 
 // Replaces item.summary with a ~60-word AI summary where possible. Never throws; items keep the RSS excerpt on failure.
-async function applyAiSummaries(items) {
-  const key = process.env.GROQ_API_KEY;
+// aiStore = { map: { [articleId]: summary }, dirty: boolean } so summaries persist between runs (KV in production).
+async function applyAiSummaries(items, env, aiStore) {
+  const key = env.GROQ_API_KEY;
   const stats = { enabled: !!key, ai: 0, error: null };
   if (!key) return stats;
+  const cfg = { key, baseUrl: env.GROQ_BASE_URL || DEFAULT_GROQ_BASE_URL, model: env.GROQ_MODEL || DEFAULT_GROQ_MODEL };
 
-  const todo = items.filter((it) => !aiCache.has(it.id) && it.body.split(/\s+/).length >= AI_MIN_BODY_WORDS);
+  const todo = items.filter((it) => !aiStore.map[it.id] && it.body.split(/\s+/).length >= AI_MIN_BODY_WORDS);
   const batches = [];
   for (let i = 0; i < todo.length; i += AI_BATCH_SIZE) batches.push(todo.slice(i, i + AI_BATCH_SIZE));
 
@@ -303,8 +303,10 @@ async function applyAiSummaries(items) {
     while (!stop && next < batches.length && Date.now() - startedAt < AI_BUDGET_MS) {
       const batch = batches[next++];
       try {
-        const result = await groqSummarizeBatch(batch, key);
-        for (const it of batch) if (result[it.id]) aiCache.set(it.id, result[it.id]);
+        const result = await groqSummarizeBatch(batch, cfg);
+        for (const it of batch) {
+          if (result[it.id]) { aiStore.map[it.id] = result[it.id]; aiStore.dirty = true; }
+        }
       } catch (e) {
         stats.error = e.message;
         if (e.status === 401 || e.status === 403 || e.status === 429) stop = true; // bad key / rate limited: stop early
@@ -314,14 +316,17 @@ async function applyAiSummaries(items) {
   await Promise.all(Array.from({ length: AI_CONCURRENCY }, worker));
 
   for (const it of items) {
-    const ai = aiCache.get(it.id);
+    const ai = aiStore.map[it.id];
     if (ai) { it.summary = ai; it.ai = true; stats.ai++; }
   }
-  if (aiCache.size > 500) for (const k of Array.from(aiCache.keys()).slice(0, aiCache.size - 500)) aiCache.delete(k);
   return stats;
 }
 
-async function getNews() {
+/**
+ * Fetches every feed, de-duplicates, categorizes, and (if GROQ_API_KEY is set) adds AI summaries.
+ * Returns the JSON served at /api/news.
+ */
+export async function buildNews(env, aiStore) {
   const results = await Promise.allSettled(FEEDS.map(fetchFeed));
   const okSources = [];
   const failed = [];
@@ -347,27 +352,9 @@ async function getNews() {
     })
     .slice(0, MAX_ITEMS);
 
-  const ai = await applyAiSummaries(items);
+  const ai = await applyAiSummaries(items, env, aiStore);
 
   // Raw article text is only used as AI input; never send it to the browser.
   const publicItems = items.map(({ body, ...rest }) => rest);
   return { updatedAt: Date.now(), sources: okSources, failedSources: failed, count: publicItems.length, ai, items: publicItems };
 }
-
-module.exports = async function handler(req, res) {
-  try {
-    const data = await getNews();
-    if (!data.count) {
-      res.setHeader('Cache-Control', 'no-store');
-      return res.status(502).json({ error: 'No news sources reachable right now.', ...data });
-    }
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    return res.status(200).json(data);
-  } catch (err) {
-    res.setHeader('Cache-Control', 'no-store');
-    return res.status(500).json({ error: 'Failed to build news feed.' });
-  }
-};
-
-module.exports.getNews = getNews;

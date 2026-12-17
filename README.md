@@ -6,32 +6,44 @@ Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Pr
 
 ## Live
 
-- **Production:** https://look-vercel.vercel.app
-- **Also:** https://look-henna.vercel.app
+- **Production:** https://look.faijjy.workers.dev (Cloudflare Workers)
 - **GitHub:** https://github.com/faijjy/LOOK
-- **Vercel project:** https://vercel.com/faizan-d674/look
 
-Push to `main` redeploys automatically once the [Vercel GitHub App](https://github.com/apps/vercel) is installed on the repo.
+## Architecture
 
-## Quick start
+- `public/` — static pages (served by Workers Assets): `index.html`, `news.html`, `markets.html`, ...
+- `src/index.js` — Worker: handles `GET /api/news` and the 5‑minute cron refresh
+- `src/news.js` — RSS aggregation (images, categories, summaries) + optional Groq AI summaries
+- `wrangler.jsonc` — config (assets, KV namespace `NEWS_KV`, cron trigger)
 
-Open `index.html` in a browser (or serve the folder):
+The cron job builds the news feed every 5 minutes and stores it in KV; visitors read the stored snapshot.
 
-```bash
-npx serve .
-```
-
-Or deploy:
+## Develop & deploy
 
 ```bash
-npx vercel --prod
+npm install
+npm run dev        # local at http://localhost:8787
+npm run deploy     # deploy to Cloudflare (needs `npx wrangler login` once)
 ```
+
+### Optional: AI ~60-word summaries (Groq)
+
+```bash
+npx wrangler secret put GROQ_API_KEY   # paste your key when prompted
+```
+
+Without the key, summaries fall back to the publisher's RSS excerpt. Optional vars: `GROQ_MODEL`, `GROQ_BASE_URL`.
+
+### Auto-deploy on `git push`
+
+Cloudflare dashboard → Workers & Pages → `look` → Settings → Builds → connect the `faijjy/LOOK` repo
+(build command empty, deploy command `npx wrangler deploy`).
 
 ## What's included (Phase 1 prototype)
 
 | Page | Status |
 |------|--------|
-| Homepage — Crypto at a Glance | Complete UI + demo data |
+| Homepage — live news feed (grid + mobile reel) | Complete, live data |
 | News — ≤70-word summaries | Complete UI |
 | Markets — explorer + INR toggle | Complete UI |
 | Portfolio — multi-book preview | Complete UI |
@@ -55,8 +67,6 @@ npx vercel --prod
 ## Roadmap next
 
 1. Coin detail pages + charts  
-2. Live market / news APIs (permitted sources only)  
-3. Auth + real portfolio persistence (PostgreSQL)  
+2. Live market data (permitted sources only)  
+3. Auth + real portfolio persistence  
 4. Phase 2: alerts, sentiment engine, whales feed, community  
-
-Production direction: **Next.js + Tailwind + Node/Python + PostgreSQL + Redis/WebSockets**.

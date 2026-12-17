@@ -1,4 +1,4 @@
-# LOOK — Crypto at a glance
+# LOOK â€” Crypto at a glance
 
 Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Product Plan.
 
@@ -11,10 +11,10 @@ Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Pr
 
 ## Architecture
 
-- `public/` — static pages (served by Workers Assets): `index.html`, `news.html`, `markets.html`, ...
-- `src/index.js` — Worker: handles `GET /api/news` and the 5‑minute cron refresh
-- `src/news.js` — RSS aggregation (images, categories, summaries) + optional Groq AI summaries
-- `wrangler.jsonc` — config (assets, KV namespace `NEWS_KV`, cron trigger)
+- `public/` â€” static pages (served by Workers Assets): `index.html`, `news.html`, `markets.html`, ...
+- `src/index.js` â€” Worker: handles `GET /api/news` and the 5â€‘minute cron refresh
+- `src/news.js` â€” RSS aggregation (images, categories, summaries) + optional Groq AI summaries
+- `wrangler.jsonc` â€” config (assets, KV namespace `NEWS_KV`, cron trigger)
 
 The cron job builds the news feed every 5 minutes and stores it in KV; visitors read the stored snapshot.
 
@@ -36,24 +36,12 @@ Without the key, summaries fall back to the publisher's RSS excerpt. Optional va
 
 ### Auto-deploy on `git push`
 
-Cloudflare dashboard → Workers & Pages → `look` → Settings → Builds → connect the `faijjy/LOOK` repo
+Cloudflare dashboard â†’ Workers & Pages â†’ `look` â†’ Settings â†’ Builds â†’ connect the `faijjy/LOOK` repo
 (build command empty, deploy command `npx wrangler deploy`).
 
-## What's included (Phase 1 prototype)
+## What's included`n`n- Single page: live crypto news home (top story, filterable card grid with infinite scroll, mobile swipe reel, light/dark theme).`n- Sample price ticker (demo data).`n`n## Brand (from master plan)
 
-| Page | Status |
-|------|--------|
-| Homepage — live news feed (grid + mobile reel) | Complete, live data |
-| News — ≤70-word summaries | Complete UI |
-| Markets — explorer + INR toggle | Complete UI |
-| Portfolio — multi-book preview | Complete UI |
-| Events | Complete UI |
-| LOOK India | Shell + INR toggle |
-| Community / Learn / Ask Crypto | Phase 2–3 shells |
-
-## Brand (from master plan)
-
-- **Indigo** `#4F46E5` (brand) — green/red only for market direction
+- **Indigo** `#4F46E5` (brand) â€” green/red only for market direction
 - Light `#F7F8FA` / Dark `#090B10`
 - Font: **Inter**
 - Tagline: **Crypto at a glance** (exact)

@@ -1,18 +1,18 @@
 /**
  * LookCrypto Worker.
  *  - Static pages are served by Workers Assets (./public).
- *  - GET /api/news — RSS news snapshot (KV + cron).
- *  - GET /api/markets — live CoinGecko prices (KV cache).
+ *  - GET /api/news — RSS news snapshot (KV). Title/summary rewrites run on cron.
+ *  - GET /api/markets — live market prices (KV cache).
  */
 import { buildNews } from './news.js';
 import { buildMarkets } from './markets.js';
 
-const KV_NEWS = 'news:v2';
-const KV_EDIT = 'edit:v1';
+const KV_NEWS = 'news:v3';
+const KV_EDIT = 'edit:v2'; // { [id]: { title, summary } } — v2 requires real title rewrites
 const KV_MARKETS = 'markets:v1';
-const MAX_NEWS_AGE_MS = 30 * 60 * 1000;
+const MAX_NEWS_AGE_MS = 3 * 60 * 1000;
 const MAX_MARKETS_AGE_MS = 2 * 60 * 1000;
-const MAX_EDIT_ENTRIES = 500;
+const MAX_EDIT_ENTRIES = 800;
 
 async function loadEditStore(env) {
   if (!env.NEWS_KV) return { map: {}, dirty: false };
@@ -20,15 +20,18 @@ async function loadEditStore(env) {
   return { map, dirty: false };
 }
 
-async function refreshNews(env) {
+async function refreshNews(env, opts = {}) {
   const editStore = await loadEditStore(env);
-  const data = await buildNews(env, editStore);
+  const data = await buildNews(env, editStore, opts);
   if (env.NEWS_KV && data.count) {
     await env.NEWS_KV.put(KV_NEWS, JSON.stringify(data), { expirationTtl: 24 * 60 * 60 });
     if (editStore.dirty) {
-      const ids = Object.keys(editStore.map);
+      const ids = Object.keys(editStore.map).filter((id) => id !== '__meta');
       for (const id of ids.slice(0, Math.max(0, ids.length - MAX_EDIT_ENTRIES))) delete editStore.map[id];
       await env.NEWS_KV.put(KV_EDIT, JSON.stringify(editStore.map), { expirationTtl: 7 * 24 * 60 * 60 });
+    }
+    if (editStore.lastError) {
+      await env.NEWS_KV.put('edit:meta', JSON.stringify({ lastError: editStore.lastError, at: Date.now() }), { expirationTtl: 24 * 60 * 60 });
     }
   }
   return data;
@@ -59,18 +62,23 @@ async function handleNews(request, env, ctx) {
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
-  let data = env.NEWS_KV ? await env.NEWS_KV.get(KV_NEWS, { type: 'json', cacheTtl: 60 }) : null;
+  let data = env.NEWS_KV ? await env.NEWS_KV.get(KV_NEWS, { type: 'json', cacheTtl: 30 }) : null;
   const stale = !data || Date.now() - data.updatedAt > MAX_NEWS_AGE_MS;
   if (stale) {
     try {
-      data = await refreshNews(env);
+      // First snapshot after deploy: allow one Groq pass. Later visits only apply cached rewrites;
+      // the 2-minute cron does the heavy rewriting.
+      const seed = !data;
+      data = await refreshNews(env, seed
+        ? { rewrite: true, budgetMs: 45000 }
+        : { rewrite: false });
     } catch (e) {
       if (!data) return json({ error: 'Failed to build news feed.' }, 500, 'no-store');
     }
   }
   if (!data || !data.count) return json({ error: 'No news sources reachable right now.' }, 502, 'no-store');
 
-  const res = json(data, 200, 'public, max-age=60, s-maxage=300');
+  const res = json(data, 200, 'public, max-age=30, s-maxage=60');
   ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
 }
@@ -116,9 +124,10 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
+    // Cron does the Groq rewrite work with a longer budget so titles/summaries catch up over runs.
     ctx.waitUntil(
       Promise.all([
-        refreshNews(env).catch(() => {}),
+        refreshNews(env, { rewrite: true, budgetMs: 50000 }).catch(() => {}),
         refreshMarkets(env).catch(() => {})
       ])
     );

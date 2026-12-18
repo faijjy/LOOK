@@ -11,6 +11,6 @@
   "kv_namespaces": [
     { "binding": "NEWS_KV", "id": "2fdd9f5d0ac249829936ecdcf544092f" }
   ],
-  "triggers": { "crons": ["*/5 * * * *"] },
+  "triggers": { "crons": ["*/2 * * * *"] },
   "observability": { "enabled": true }
 }

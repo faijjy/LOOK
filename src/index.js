@@ -3,33 +3,33 @@
  *  - Static pages are served directly by Workers Assets (see wrangler.jsonc, ./public).
  *  - This Worker only handles GET /api/news and the 5-minute cron refresh.
  *
- * Flow: cron builds the feed (RSS -> categories -> optional Groq summaries) and stores it in KV.
+ * Flow: cron builds the feed (RSS -> categories -> optional Groq title/summary rewrite) and stores it in KV.
  * Visitors read the ready-made snapshot from KV, so responses are fast and Groq is never called per visit.
  * If the snapshot is missing/too old (first deploy, cron failure) the request builds it on demand.
  */
 import { buildNews } from './news.js';
 
-const KV_NEWS = 'news:v1';
-const KV_AI = 'ai:v1';
+const KV_NEWS = 'news:v2';
+const KV_EDIT = 'edit:v1'; // { [id]: { title?, summary } }
 const MAX_SNAPSHOT_AGE_MS = 30 * 60 * 1000;
-const MAX_AI_ENTRIES = 500;
+const MAX_EDIT_ENTRIES = 500;
 
-async function loadAiStore(env) {
+async function loadEditStore(env) {
   if (!env.NEWS_KV) return { map: {}, dirty: false };
-  const map = (await env.NEWS_KV.get(KV_AI, { type: 'json' })) || {};
+  const map = (await env.NEWS_KV.get(KV_EDIT, { type: 'json' })) || {};
   return { map, dirty: false };
 }
 
-// Builds a fresh snapshot and persists it (news JSON + AI summary cache) when KV is bound.
+// Builds a fresh snapshot and persists it (news JSON + Groq rewrite cache) when KV is bound.
 async function refresh(env) {
-  const aiStore = await loadAiStore(env);
-  const data = await buildNews(env, aiStore);
+  const editStore = await loadEditStore(env);
+  const data = await buildNews(env, editStore);
   if (env.NEWS_KV && data.count) {
     await env.NEWS_KV.put(KV_NEWS, JSON.stringify(data), { expirationTtl: 24 * 60 * 60 });
-    if (aiStore.dirty) {
-      const ids = Object.keys(aiStore.map);
-      for (const id of ids.slice(0, Math.max(0, ids.length - MAX_AI_ENTRIES))) delete aiStore.map[id]; // keep newest
-      await env.NEWS_KV.put(KV_AI, JSON.stringify(aiStore.map), { expirationTtl: 7 * 24 * 60 * 60 });
+    if (editStore.dirty) {
+      const ids = Object.keys(editStore.map);
+      for (const id of ids.slice(0, Math.max(0, ids.length - MAX_EDIT_ENTRIES))) delete editStore.map[id];
+      await env.NEWS_KV.put(KV_EDIT, JSON.stringify(editStore.map), { expirationTtl: 7 * 24 * 60 * 60 });
     }
   }
   return data;

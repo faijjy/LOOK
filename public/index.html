@@ -195,7 +195,6 @@
         <div class="flex justify-center pt-gutter-sm">
           <button type="button" id="more-btn" hidden class="px-gutter-lg py-gutter-sm border border-rule text-light-on-surface font-label text-label-md rounded-sm hover:bg-light-surface-container-low">Load more stories</button>
         </div>
-        <p class="font-body text-body-sm text-light-on-surface-variant text-center" id="sources-note"></p>
       </section>
     </main>
 
@@ -460,14 +459,6 @@
         appendGrid(gridItems());
       }
 
-      function renderSources() {
-        var names = {};
-        state.items.forEach(function (i) { names[i.source] = (names[i.source] || 0) + 1; });
-        var list = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; });
-        $('sources-note').textContent = list.length
-          ? 'Headlines and short excerpts via public RSS feeds from ' + list.join(', ') + '. Every card links to the original article.'
-          : '';
-      }
       function renderMarkets() {
         var tick = $('ticker');
         MARKETS.forEach(function (m, i) {
@@ -631,7 +622,6 @@
         renderHero(items);
         renderChips();
         renderGrid();
-        renderSources();
         renderMobileCats();
         renderMobile(mobileItems(), resetMobile !== false);
         updateNav();

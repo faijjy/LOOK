@@ -30,10 +30,15 @@ npm run deploy     # deploy to Cloudflare (needs `npx wrangler login` once)
 ### Optional: Groq title + summary rewrite
 
 ```bash
-npx wrangler secret put GROQ_API_KEY   # paste your key when prompted
+# One account:
+npx wrangler secret put GROQ_API_KEY
+
+# Or several accounts (different Groq emails = separate free-tier limits).
+# Paste keys one per line when prompted — never commit keys to git.
+npx wrangler secret put GROQ_API_KEYS
 ```
 
-With the key set, Groq rephrases each headline and writes a ~60-word summary. Images and source links stay from the publisher. Without the key, the site uses the RSS title and excerpt. Optional vars: `GROQ_MODEL`, `GROQ_BASE_URL`. No AI labels appear on the site.
+With keys set, Groq rephrases each headline and writes a ~60-word summary. On rate limits (429) the Worker switches to the next account key. Images and source links stay from the publisher. Without keys, the site uses the RSS title and excerpt. Optional vars: `GROQ_MODEL`, `GROQ_BASE_URL`. No AI labels appear on the site.
 
 ### Auto-deploy on `git push`
 

@@ -3,15 +3,19 @@
  *  - Static pages are served by Workers Assets (./public).
  *  - GET /api/news — RSS news snapshot (KV). Title/summary rewrites run on cron.
  *  - GET /api/markets — live market prices (KV cache).
+ *  - GET /api/events — crypto events calendar (CoinMarketCal via StayTuned).
  */
 import { buildNews } from './news.js';
 import { buildMarkets } from './markets.js';
+import { buildEvents } from './events.js';
 
 const KV_NEWS = 'news:v3';
 const KV_EDIT = 'edit:v2'; // { [id]: { title, summary } } — v2 requires real title rewrites
 const KV_MARKETS = 'markets:v1';
+const KV_EVENTS = 'events:v1';
 const MAX_NEWS_AGE_MS = 3 * 60 * 1000;
 const MAX_MARKETS_AGE_MS = 2 * 60 * 1000;
+const MAX_EVENTS_AGE_MS = 30 * 60 * 1000;
 const MAX_EDIT_ENTRIES = 800;
 
 async function loadEditStore(env) {
@@ -41,6 +45,14 @@ async function refreshMarkets(env) {
   const data = await buildMarkets();
   if (env.NEWS_KV && data.count) {
     await env.NEWS_KV.put(KV_MARKETS, JSON.stringify(data), { expirationTtl: 60 * 60 });
+  }
+  return data;
+}
+
+async function refreshEvents(env) {
+  const data = await buildEvents(env);
+  if (env.NEWS_KV && data.count) {
+    await env.NEWS_KV.put(KV_EVENTS, JSON.stringify(data), { expirationTtl: 6 * 60 * 60 });
   }
   return data;
 }
@@ -169,6 +181,28 @@ async function handleMarkets(request, env, ctx) {
   return res;
 }
 
+async function handleEvents(request, env, ctx) {
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(request.url).origin + '/api/events');
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  let data = env.NEWS_KV ? await env.NEWS_KV.get(KV_EVENTS, { type: 'json', cacheTtl: 60 }) : null;
+  const stale = !data || Date.now() - data.updatedAt > MAX_EVENTS_AGE_MS;
+  if (stale) {
+    try {
+      data = await refreshEvents(env);
+    } catch (e) {
+      if (!data) return json({ error: 'Failed to load events.' }, 500, 'no-store');
+    }
+  }
+  if (!data || !data.count) return json({ error: 'No upcoming crypto events right now.' }, 502, 'no-store');
+
+  const res = json(data, 200, 'public, max-age=120, s-maxage=900');
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -184,6 +218,12 @@ export default {
       }
       return handleMarkets(request, env, ctx);
     }
+    if (url.pathname === '/api/events') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return json({ error: 'Method not allowed' }, 405, 'no-store');
+      }
+      return handleEvents(request, env, ctx);
+    }
     if (url.pathname === '/api/img') {
       return handleImageProxy(request, env, ctx);
     }
@@ -191,11 +231,11 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    // Cron does the Groq rewrite work with a longer budget so titles/summaries catch up over runs.
     ctx.waitUntil(
       Promise.all([
         refreshNews(env, { rewrite: true, budgetMs: 50000 }).catch(() => {}),
-        refreshMarkets(env).catch(() => {})
+        refreshMarkets(env).catch(() => {}),
+        refreshEvents(env).catch(() => {})
       ])
     );
   }

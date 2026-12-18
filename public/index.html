@@ -115,6 +115,16 @@
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
+    .nav-dd { position: relative; }
+    .nav-dd-menu {
+      position: absolute; left: 0; top: 100%; z-index: 50;
+      min-width: 200px; padding-top: 6px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .nav-dd:hover .nav-dd-menu,
+    .nav-dd:focus-within .nav-dd-menu {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
     @media (prefers-reduced-motion: reduce) {
       .live-dot, .animate-pulse, .swipe-bounce { animation: none; }
       .marquee-track { animation: none; }
@@ -149,17 +159,17 @@
           </div>
         </div>
 
-        <nav aria-label="Primary" id="desktop-nav" class="flex items-center gap-gutter-lg py-gutter-sm overflow-x-auto">
+        <nav aria-label="Primary" id="desktop-nav" class="flex items-center gap-gutter-lg py-gutter-sm">
           <a href="index.html" class="py-gutter-xs border-b-2 border-accent-yellow font-label text-label-lg text-light-on-surface whitespace-nowrap">News</a>
           <a href="markets.html" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">Markets</a>
           <a href="pr.html" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">PR</a>
-          <div class="relative group shrink-0">
+          <div class="nav-dd shrink-0">
             <a href="blog.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">
               Blog
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
             </a>
-            <div class="absolute left-0 top-full z-30 pt-gutter-xs opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
-              <div class="min-w-[200px] border border-light-surface-container-high bg-light-surface-container-lowest shadow-lg rounded-sm py-gutter-xs">
+            <div class="nav-dd-menu">
+              <div class="border border-light-surface-container-high bg-light-surface-container-lowest shadow-lg rounded-sm py-gutter-xs">
                 <a href="blog.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Blog</a>
                 <a href="sponsored.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Sponsored posts</a>
               </div>
@@ -186,7 +196,6 @@
       <section aria-labelledby="top-heading" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between border-b border-rule pb-gutter-sm">
           <h2 id="top-heading" class="font-headline text-headline-md text-light-on-surface">Top Story</h2>
-          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" id="top-sub">Auto-updated from publishers</span>
         </div>
         <div id="hero" aria-live="polite" class="lg:min-h-[420px]">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center animate-pulse" aria-hidden="true">
@@ -709,7 +718,6 @@
         var s = $('status-text');
         if (!state.loaded) { s.textContent = 'Loading…'; return; }
         s.textContent = state.failed && !state.updatedAt ? 'Offline' : 'Updated ' + ago(state.updatedAt);
-        $('top-sub').textContent = 'Auto-updated from publishers';
       }
       function tickTimes() {
         var nodes = document.querySelectorAll('.js-ago');

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -70,6 +70,16 @@
       --c-gain: 61 220 151; --c-loss: 255 123 114; --c-rule: 58 63 71; color-scheme: dark;
     }
     .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; vertical-align:middle; }
+    .nav-dd { position: relative; }
+    .nav-dd-menu {
+      position: absolute; left: 0; top: 100%; z-index: 50;
+      min-width: 200px; padding-top: 6px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .nav-dd:hover .nav-dd-menu,
+    .nav-dd:focus-within .nav-dd-menu {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
   </style>
 </head>
 <body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased min-h-screen flex flex-col">
@@ -84,17 +94,17 @@
           <span class="material-symbols-outlined text-title-md theme-icon" aria-hidden="true">dark_mode</span>
         </button>
       </div>
-      <nav aria-label="Primary" class="flex items-center gap-gutter-lg py-gutter-sm overflow-x-auto">
+      <nav aria-label="Primary" class="flex items-center gap-gutter-lg py-gutter-sm">
         <a href="index.html" class="py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">News</a>
         <a href="markets.html" class="py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">Markets</a>
         <a href="pr.html" class="py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">PR</a>
-        <div class="relative group shrink-0">
+        <div class="nav-dd shrink-0">
           <a href="blog.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs border-b-2 border-accent-yellow text-light-on-surface font-label text-label-lg whitespace-nowrap">
             Blog
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
           </a>
-          <div class="absolute left-0 top-full z-30 pt-gutter-xs opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
-            <div class="min-w-[200px] border border-light-surface-container-high bg-light-surface-container-lowest shadow-lg rounded-sm py-gutter-xs">
+          <div class="nav-dd-menu">
+            <div class="border border-light-surface-container-high bg-light-surface-container-lowest shadow-lg rounded-sm py-gutter-xs">
               <a href="blog.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Blog</a>
               <a href="sponsored.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Sponsored posts</a>
             </div>

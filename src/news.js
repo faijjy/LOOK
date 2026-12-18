@@ -23,7 +23,7 @@ const BODY_MAX_CHARS = 2000; // article text kept per item as AI input
 
 /* Optional Groq rewrite of title + summary. Enabled when GROQ_API_KEY is set. Images stay from the publisher. */
 const DEFAULT_GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
-const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b'; // free-tier chat model on Groq (Llama is enterprise-only)
+const DEFAULT_GROQ_MODEL = 'qwen/qwen3.8-27b'; // free-tier Groq chat model that supports JSON mode
 const AI_TARGET_WORDS = 60;
 const AI_BATCH_SIZE = 5; // articles per request (keeps requests under free-tier token limits)
 const AI_CONCURRENCY = 3;

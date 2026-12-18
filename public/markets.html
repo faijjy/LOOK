@@ -397,11 +397,13 @@
           var nameWrap = el('div', 'flex items-center gap-gutter-sm min-w-[160px]');
           if (coin.image) {
             var img = el('img', 'w-6 h-6 rounded-full bg-light-surface-container-low');
-            img.src = coin.image;
+            img.src = '/api/img?u=' + encodeURIComponent(coin.image);
             img.alt = '';
             img.width = 24;
             img.height = 24;
             img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = function () { img.remove(); };
             nameWrap.appendChild(img);
           }
           var texts = el('div', 'flex flex-col');

@@ -294,21 +294,31 @@
       }
 
       /* ---------- shared building blocks ---------- */
+      // Route publisher images through our Worker so hotlink blocks don't blank the card.
+      function proxiedImage(url) {
+        if (!url) return '';
+        if (url.indexOf('/api/img?') === 0 || url.indexOf(location.origin + '/api/img?') === 0) return url;
+        return '/api/img?u=' + encodeURIComponent(url);
+      }
       // defer=true: set data-src only; the mobile reel loads it when the slide is near the viewport.
       function mediaBox(item, cls, eager, defer) {
         var box = el('div', 'relative overflow-hidden bg-light-surface-container-low flex items-center justify-center ' + cls);
-        var initial = el('span', 'font-display text-headline-lg text-light-on-surface-variant', item.source.charAt(0));
+        var initial = el('span', 'font-display text-headline-lg text-light-on-surface-variant', (item.source || 'L').charAt(0));
         initial.setAttribute('aria-hidden', 'true');
         box.appendChild(initial);
-        if (item.image) {
+        var src = proxiedImage(item.image);
+        if (src) {
           var img = document.createElement('img');
           img.alt = '';
           img.referrerPolicy = 'no-referrer';
           img.loading = eager ? 'eager' : 'lazy';
           img.decoding = 'async';
           img.className = 'absolute inset-0 w-full h-full object-cover';
-          img.onerror = function () { img.remove(); };
-          if (defer) img.dataset.src = item.image; else img.src = item.image;
+          img.onerror = function () {
+            // Keep the letter placeholder instead of an empty broken image.
+            img.remove();
+          };
+          if (defer) img.dataset.src = src; else img.src = src;
           box.appendChild(img);
         }
         return box;

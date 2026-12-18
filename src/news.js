@@ -115,26 +115,37 @@ function isImageUrl(url, type, medium) {
 
 function extractImage(itemXml) {
   const candidates = [];
-  const re = /<(media:content|media:thumbnail|enclosure)\b([^>]*)>/gi;
+  const re = /<(media:content|media:thumbnail|enclosure|image)\b([^>]*)\/?>/gi;
   let m;
   while ((m = re.exec(itemXml))) {
-    const attrs = m[2];
-    const url = (attrs.match(/\burl\s*=\s*["']([^"']+)["']/i) || [])[1];
+    const attrs = m[2] || '';
+    const url =
+      (attrs.match(/\burl\s*=\s*["']([^"']+)["']/i) || [])[1] ||
+      (attrs.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1] ||
+      '';
     if (!url) continue;
     const type = (attrs.match(/\btype\s*=\s*["']([^"']+)["']/i) || [])[1];
     const medium = (attrs.match(/\bmedium\s*=\s*["']([^"']+)["']/i) || [])[1];
     const width = parseInt((attrs.match(/\bwidth\s*=\s*["'](\d+)["']/i) || [])[1] || '0', 10);
-    if (isImageUrl(url, type, medium) || m[1].toLowerCase() === 'media:thumbnail') {
+    if (isImageUrl(url, type, medium) || /thumbnail|image/i.test(m[1])) {
       candidates.push({ url, width });
     }
   }
+  // RSS <image><url>...</url></image> (less common inside items, but some feeds nest it)
+  const imageUrlTag = getTag(itemXml, 'url');
+  if (imageUrlTag && isImageUrl(imageUrlTag)) candidates.push({ url: imageUrlTag, width: 0 });
+
   if (candidates.length) {
     candidates.sort((a, b) => b.width - a.width);
     const best = cleanUrl(candidates[0].url);
     if (best) return best;
   }
   const html = unCdata(getTag(itemXml, 'content:encoded') + ' ' + getTag(itemXml, 'description'));
-  const img = html.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i) || decodeEntities(html).match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+  const decoded = decodeEntities(html);
+  const img =
+    decoded.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i) ||
+    decoded.match(/<img\b[^>]*\bdata-src\s*=\s*["']([^"']+)["']/i) ||
+    decoded.match(/\bsrcset\s*=\s*["']([^"'\s]+)/i);
   return img ? cleanUrl(img[1]) : '';
 }
 

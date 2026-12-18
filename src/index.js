@@ -56,6 +56,70 @@ function json(body, status, cacheControl) {
   });
 }
 
+function isBlockedImageHost(hostname) {
+  const h = String(hostname || '').toLowerCase();
+  if (!h || h === 'localhost' || h.endsWith('.local')) return true;
+  // Block obvious private / metadata targets (SSRF guard).
+  if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.|\[::1\]|::1$)/.test(h)) return true;
+  if (/^metadata\.google\.internal$/.test(h)) return true;
+  return false;
+}
+
+// Proxies publisher images so hotlink protection / missing referrers don't break cards.
+async function handleImageProxy(request, env, ctx) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405 });
+  }
+  const reqUrl = new URL(request.url);
+  const target = reqUrl.searchParams.get('u');
+  if (!target) return new Response('Missing image url', { status: 400 });
+
+  let dest;
+  try {
+    dest = new URL(target);
+  } catch (_) {
+    return new Response('Bad image url', { status: 400 });
+  }
+  if (dest.protocol !== 'https:') return new Response('HTTPS only', { status: 400 });
+  if (isBlockedImageHost(dest.hostname)) return new Response('Forbidden', { status: 403 });
+
+  const cache = caches.default;
+  const cacheKey = new Request(reqUrl.origin + '/api/img?u=' + encodeURIComponent(dest.href), { method: 'GET' });
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  let upstream;
+  try {
+    upstream = await fetch(dest.href, {
+      headers: {
+        accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+        'user-agent': 'Mozilla/5.0 (compatible; LookCryptoBot/1.0; +https://look.faijjy.workers.dev)',
+        referer: dest.origin + '/'
+      },
+      redirect: 'follow',
+      cf: { cacheTtl: 86400, cacheEverything: true }
+    });
+  } catch (_) {
+    return new Response('Image fetch failed', { status: 502 });
+  }
+  if (!upstream.ok) return new Response('Upstream ' + upstream.status, { status: upstream.status === 404 ? 404 : 502 });
+
+  const ct = (upstream.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (ct && !ct.startsWith('image/') && ct !== 'application/octet-stream') {
+    return new Response('Not an image', { status: 415 });
+  }
+
+  const headers = new Headers({
+    'content-type': ct.startsWith('image/') ? ct : 'image/jpeg',
+    'cache-control': 'public, max-age=86400, s-maxage=604800',
+    'x-content-type-options': 'nosniff',
+    'access-control-allow-origin': '*'
+  });
+  const res = new Response(upstream.body, { status: 200, headers });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
 async function handleNews(request, env, ctx) {
   const cache = caches.default;
   const cacheKey = new Request(new URL(request.url).origin + '/api/news');
@@ -119,6 +183,9 @@ export default {
         return json({ error: 'Method not allowed' }, 405, 'no-store');
       }
       return handleMarkets(request, env, ctx);
+    }
+    if (url.pathname === '/api/img') {
+      return handleImageProxy(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   },

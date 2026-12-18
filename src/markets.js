@@ -1,27 +1,43 @@
 /**
- * Live market snapshot from CoinGecko (public API).
- * Used by /api/markets for the home marquee and the Markets page.
+ * Live market snapshot for /api/markets (home marquee + Markets page).
+ * Tries CoinGecko first; falls back to CoinPaprika (more reliable from Cloudflare Workers IPs).
  */
 
-const COINS_URL =
+const GECKO_COINS =
   'https://api.coingecko.com/api/v3/coins/markets' +
   '?vs_currency=usd&order=market_cap_desc&per_page=100&page=1' +
   '&sparkline=true&price_change_percentage=1h%2C24h%2C7d';
-const GLOBAL_URL = 'https://api.coingecko.com/api/v3/global';
+const GECKO_GLOBAL = 'https://api.coingecko.com/api/v3/global';
+const PAPRIKA_TICKERS = 'https://api.coinpaprika.com/v1/tickers?quotes=USD';
+const PAPRIKA_GLOBAL = 'https://api.coinpaprika.com/v1/global';
 
 function num(v) {
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 }
 
-function mapCoin(c) {
-  const spark = c.sparkline_in_7d && Array.isArray(c.sparkline_in_7d.price) ? c.sparkline_in_7d.price : [];
-  // Downsample sparkline for a smaller payload (~168 pts -> ~48).
+function downsample(spark) {
+  if (!Array.isArray(spark) || !spark.length) return [];
   const step = Math.max(1, Math.floor(spark.length / 48));
-  const sparkline = [];
-  for (let i = 0; i < spark.length; i += step) sparkline.push(Math.round(spark[i] * 1e6) / 1e6);
+  const out = [];
+  for (let i = 0; i < spark.length; i += step) out.push(Math.round(spark[i] * 1e6) / 1e6);
+  return out;
+}
 
-  return {
+async function fetchJson(url) {
+  const res = await fetch(url, {
+    headers: {
+      accept: 'application/json',
+      'user-agent': 'Mozilla/5.0 (compatible; LookCrypto/1.0)'
+    }
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url.split('?')[0]);
+  return res.json();
+}
+
+function fromGecko(coins, globalRaw) {
+  const g = (globalRaw && globalRaw.data) || {};
+  const items = (Array.isArray(coins) ? coins : []).map((c) => ({
     id: c.id,
     rank: c.market_cap_rank || null,
     name: c.name,
@@ -34,27 +50,11 @@ function mapCoin(c) {
     marketCap: num(c.market_cap),
     volume24h: num(c.total_volume),
     supply: num(c.circulating_supply),
-    sparkline
-  };
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url, {
-    headers: {
-      accept: 'application/json',
-      'user-agent': 'LookCryptoBot/1.0 (+https://look.faijjy.workers.dev)'
-    }
-  });
-  if (!res.ok) throw new Error('CoinGecko HTTP ' + res.status);
-  return res.json();
-}
-
-export async function buildMarkets() {
-  const [coins, globalRaw] = await Promise.all([fetchJson(COINS_URL), fetchJson(GLOBAL_URL)]);
-  const g = (globalRaw && globalRaw.data) || {};
-  const items = Array.isArray(coins) ? coins.map(mapCoin).filter((c) => c.price != null) : [];
+    sparkline: downsample(c.sparkline_in_7d && c.sparkline_in_7d.price)
+  })).filter((c) => c.price != null);
 
   return {
+    source: 'coingecko',
     updatedAt: Date.now(),
     currency: 'usd',
     global: {
@@ -68,4 +68,62 @@ export async function buildMarkets() {
     count: items.length,
     items
   };
+}
+
+function fromPaprika(tickers, globalRaw) {
+  const g = globalRaw || {};
+  const items = (Array.isArray(tickers) ? tickers : [])
+    .slice()
+    .sort((a, b) => (a.rank || 9999) - (b.rank || 9999))
+    .slice(0, 100)
+    .map((c) => {
+      const q = (c.quotes && c.quotes.USD) || {};
+      return {
+        id: c.id,
+        rank: c.rank || null,
+        name: c.name,
+        symbol: String(c.symbol || '').toUpperCase(),
+        image: c.id ? 'https://static.coinpaprika.com/coin/' + c.id + '/logo.png' : '',
+        price: num(q.price),
+        change1h: num(q.percent_change_1h),
+        change24h: num(q.percent_change_24h),
+        change7d: num(q.percent_change_7d),
+        marketCap: num(q.market_cap),
+        volume24h: num(q.volume_24h),
+        supply: num(c.circulating_supply),
+        sparkline: []
+      };
+    })
+    .filter((c) => c.price != null);
+
+  return {
+    source: 'coinpaprika',
+    updatedAt: Date.now(),
+    currency: 'usd',
+    global: {
+      marketCap: num(g.market_cap_usd),
+      marketCapChange24h: num(g.market_cap_change_24h),
+      volume24h: num(g.volume_24h_usd),
+      btcDominance: num(g.bitcoin_dominance_percentage),
+      ethDominance: null,
+      coins: num(g.cryptocurrencies_number)
+    },
+    count: items.length,
+    items
+  };
+}
+
+export async function buildMarkets() {
+  try {
+    const [coins, globalRaw] = await Promise.all([fetchJson(GECKO_COINS), fetchJson(GECKO_GLOBAL)]);
+    const data = fromGecko(coins, globalRaw);
+    if (data.count) return data;
+  } catch (_) {
+    /* fall through */
+  }
+
+  const [tickers, globalRaw] = await Promise.all([fetchJson(PAPRIKA_TICKERS), fetchJson(PAPRIKA_GLOBAL)]);
+  const data = fromPaprika(tickers, globalRaw);
+  if (!data.count) throw new Error('No market rows from providers');
+  return data;
 }

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%272%27 fill=%27%23FAD02C%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-family=%27Georgia,serif%27 font-size=%2722%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%231A1C1D%27%3EL%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#FAD02C" />
+  <meta name="description" content="LookCrypto Markets: live cryptocurrency prices, market cap, volume and 7-day charts." />
+  <title>LookCrypto — Markets</title>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('look-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    var c = function (n) { return 'rgb(var(--c-' + n + ') / <alpha-value>)'; };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent-yellow': '#FAD02C',
+            'on-accent-yellow': '#1A1C1D',
+            'gain': c('gain'),
+            'loss': c('loss'),
+            'rule': c('rule'),
+            'light-secondary': c('secondary'),
+            'light-surface-dim': c('dim'),
+            'light-surface-container-lowest': c('lowest'),
+            'light-surface-container-low': c('low'),
+            'light-surface-container': c('container'),
+            'light-surface-container-high': c('high'),
+            'light-on-surface': c('on-surface'),
+            'light-on-surface-variant': c('on-variant'),
+            'light-outline-variant': c('outline'),
+            'light-inverse-primary': '#EBC31A'
+          },
+          borderRadius: { none: '0px', sm: '2px', DEFAULT: '4px', md: '6px', lg: '8px', full: '9999px' },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
+            'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px'
+          },
+          fontFamily: {
+            display: ['"Source Serif 4"', 'serif'],
+            headline: ['"Source Serif 4"', 'serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Manrope"', 'sans-serif'],
+            label: ['"Manrope"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    :root {
+      --c-lowest: 255 255 255; --c-low: 243 243 244; --c-container: 238 238 239; --c-high: 232 232 233; --c-dim: 218 218 219;
+      --c-on-surface: 26 28 29; --c-on-variant: 77 70 51; --c-secondary: 93 94 96; --c-outline: 208 198 172;
+      --c-gain: 14 122 77; --c-loss: 186 26 26; --c-rule: 26 28 29;
+      color-scheme: light;
+    }
+    .dark {
+      --c-lowest: 18 19 22; --c-low: 26 28 32; --c-container: 34 37 42; --c-high: 44 48 55; --c-dim: 58 63 71;
+      --c-on-surface: 237 238 240; --c-on-variant: 184 181 168; --c-secondary: 169 172 179; --c-outline: 74 70 54;
+      --c-gain: 61 220 151; --c-loss: 255 123 114; --c-rule: 58 63 71;
+      color-scheme: dark;
+    }
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+    [hidden] { display: none !important; }
+    @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+    .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent); }
+    .marquee-track { display: flex; width: max-content; animation: marquee-scroll 55s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .markets-table th, .markets-table td { white-space: nowrap; }
+    .markets-table tbody tr:hover { background: rgb(var(--c-low)); }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot { animation: none; }
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+  <noscript><p class="p-gutter-md text-center">LookCrypto Markets needs JavaScript for live prices.</p></noscript>
+
+  <div class="min-h-screen flex flex-col">
+    <header class="border-b border-rule bg-light-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container-high gap-gutter-md">
+          <a href="index.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 bg-accent-yellow text-on-accent-yellow font-display text-headline-sm rounded-sm">L</span>
+            <span class="font-display text-headline-md text-light-on-surface tracking-tight">LookCrypto</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs border border-light-surface-container-high rounded-sm font-label text-label-md">
+              <span class="live-dot w-2 h-2 rounded-full bg-loss" aria-hidden="true"></span>
+              <span>LIVE</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" id="status-text">Loading…</span>
+            </span>
+            <button type="button" data-theme-toggle aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 border border-light-surface-container-high rounded-sm text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md theme-icon" aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
+        </div>
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg py-gutter-sm">
+          <a href="index.html" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface">Home</a>
+          <a href="markets.html" aria-current="page" class="py-gutter-xs border-b-2 border-accent-yellow font-label text-label-lg text-light-on-surface">Markets</a>
+        </nav>
+      </div>
+    </header>
+
+    <section aria-label="Live cryptocurrency prices" class="bg-light-surface-container-low border-b border-light-surface-container-high">
+      <div class="px-gutter-md lg:px-page-margin py-gutter-sm">
+        <div class="marquee" id="marquee">
+          <div class="marquee-track" id="ticker"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Cryptocurrency prices</h1>
+        <p class="font-body text-body-md text-light-secondary">Live market data from CoinGecko. Prices update every couple of minutes.</p>
+      </div>
+
+      <section aria-label="Market overview" id="global" class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+        <div class="col-span-2 lg:col-span-5 h-16 bg-light-surface-container-low rounded-sm animate-pulse" aria-hidden="true"></div>
+      </section>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <label class="relative flex-1 max-w-md">
+          <span class="sr-only">Search coins</span>
+          <span class="material-symbols-outlined absolute left-gutter-sm top-1/2 -translate-y-1/2 text-light-secondary text-title-md" aria-hidden="true">search</span>
+          <input id="search" type="search" placeholder="Search name or symbol" autocomplete="off"
+            class="w-full pl-10 pr-gutter-md py-gutter-sm border border-light-surface-container-high bg-light-surface-container-lowest rounded-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-on-surface" />
+        </label>
+        <p class="font-label text-label-md text-light-on-surface-variant" id="count-label"></p>
+      </div>
+
+      <div class="overflow-x-auto border border-light-surface-container-high rounded-sm">
+        <table class="markets-table w-full text-left border-collapse min-w-[920px]">
+          <thead class="bg-light-surface-container-low border-b border-light-surface-container-high">
+            <tr class="font-label text-label-md text-light-on-surface-variant">
+              <th class="px-gutter-md py-gutter-sm font-semibold"><button type="button" data-sort="rank" class="hover:text-light-on-surface">#</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold"><button type="button" data-sort="name" class="hover:text-light-on-surface">Name</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="price" class="hover:text-light-on-surface">Price</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="change1h" class="hover:text-light-on-surface">1h %</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="change24h" class="hover:text-light-on-surface">24h %</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="change7d" class="hover:text-light-on-surface">7d %</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="marketCap" class="hover:text-light-on-surface">Market Cap</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold text-right"><button type="button" data-sort="volume24h" class="hover:text-light-on-surface">Volume (24h)</button></th>
+              <th class="px-gutter-md py-gutter-sm font-semibold">Last 7 Days</th>
+            </tr>
+          </thead>
+          <tbody id="rows" class="divide-y divide-light-surface-container-high"></tbody>
+        </table>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Not financial advice. Data © CoinGecko.</p>
+    </main>
+
+    <footer class="border-t border-rule bg-light-surface-container-low mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 LookCrypto Media</span>
+        <nav class="flex gap-gutter-lg">
+          <a href="index.html" class="font-label text-label-md text-light-on-surface hover:underline">Home</a>
+          <a href="markets.html" class="font-label text-label-md text-light-on-surface hover:underline">Markets</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var state = {
+        items: [],
+        sortKey: 'rank',
+        sortDir: 1,
+        query: ''
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      function pct(v) {
+        if (v == null || !isFinite(v)) return '—';
+        return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
+      }
+      function money(n) {
+        if (n == null || !isFinite(n)) return '—';
+        if (n >= 1000) return '$' + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        if (n >= 1) return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '$' + n.toLocaleString(undefined, { maximumSignificantDigits: 4 });
+      }
+      function compact(n) {
+        if (n == null || !isFinite(n)) return '—';
+        var abs = Math.abs(n);
+        if (abs >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+        if (abs >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+        if (abs >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+        return money(n);
+      }
+      function chClass(v) {
+        if (v == null || !isFinite(v)) return 'text-light-on-surface-variant';
+        return v < 0 ? 'text-loss' : 'text-gain';
+      }
+
+      function sparkSvg(points) {
+        if (!points || points.length < 2) return el('span', 'font-mono text-mono-sm text-light-on-surface-variant', '—');
+        var w = 120, h = 36;
+        var min = Math.min.apply(null, points);
+        var max = Math.max.apply(null, points);
+        var range = max - min || 1;
+        var d = points.map(function (p, i) {
+          var x = (i / (points.length - 1)) * w;
+          var y = h - ((p - min) / range) * (h - 2) - 1;
+          return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+        var up = points[points.length - 1] >= points[0];
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        svg.setAttribute('width', '120');
+        svg.setAttribute('height', '36');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.classList.add(up ? 'text-gain' : 'text-loss');
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '1.75');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function applyThemeIcons() {
+        var dark = document.documentElement.classList.contains('dark');
+        document.querySelectorAll('.theme-icon').forEach(function (i) {
+          i.textContent = dark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('look-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+          applyThemeIcons();
+        });
+      });
+      applyThemeIcons();
+
+      function tickerChip(coin) {
+        var g = el('a', 'inline-flex items-center gap-gutter-sm whitespace-nowrap px-gutter-md no-underline text-inherit');
+        g.href = '#' + encodeURIComponent(coin.id || coin.symbol);
+        g.appendChild(el('span', 'font-mono text-mono-sm font-semibold', coin.symbol));
+        g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums', money(coin.price)));
+        if (coin.change24h != null) {
+          g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + chClass(coin.change24h), pct(coin.change24h)));
+        }
+        return g;
+      }
+
+      function renderMarquee(items) {
+        var tick = $('ticker');
+        tick.replaceChildren();
+        var top = (items || []).slice(0, 25);
+        if (!top.length) {
+          tick.appendChild(el('span', 'font-label text-label-md text-light-on-surface-variant px-gutter-md', 'Loading live prices…'));
+          return;
+        }
+        function fill() {
+          var frag = document.createDocumentFragment();
+          top.forEach(function (c, i) {
+            if (i) {
+              var sep = el('span', 'inline-block w-px h-3 bg-light-surface-dim self-center');
+              sep.setAttribute('aria-hidden', 'true');
+              frag.appendChild(sep);
+            }
+            frag.appendChild(tickerChip(c));
+          });
+          return frag;
+        }
+        var a = el('div', 'inline-flex items-center');
+        a.appendChild(fill());
+        var b = el('div', 'inline-flex items-center');
+        b.appendChild(fill());
+        b.setAttribute('aria-hidden', 'true');
+        tick.appendChild(a);
+        tick.appendChild(b);
+      }
+
+      function renderGlobal(g) {
+        var box = $('global');
+        box.replaceChildren();
+        if (!g) return;
+        var cards = [
+          ['Market Cap', compact(g.marketCap), g.marketCapChange24h != null ? pct(g.marketCapChange24h) : '', g.marketCapChange24h],
+          ['24h Volume', compact(g.volume24h), '', null],
+          ['BTC Dom.', g.btcDominance != null ? g.btcDominance.toFixed(1) + '%' : '—', '', null],
+          ['ETH Dom.', g.ethDominance != null ? g.ethDominance.toFixed(1) + '%' : '—', '', null],
+          ['Coins', g.coins != null ? g.coins.toLocaleString() : '—', '', null]
+        ];
+        cards.forEach(function (c) {
+          var card = el('div', 'bg-light-surface-container-low border border-light-surface-container-high rounded-sm px-gutter-md py-gutter-md flex flex-col gap-gutter-xs');
+          card.appendChild(el('span', 'font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide', c[0]));
+          var row = el('div', 'flex items-baseline gap-gutter-sm');
+          row.appendChild(el('span', 'font-mono text-title-md tabular-nums text-light-on-surface', c[1]));
+          if (c[2]) row.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + chClass(c[3]), c[2]));
+          card.appendChild(row);
+          box.appendChild(card);
+        });
+      }
+
+      function filtered() {
+        var q = state.query.trim().toLowerCase();
+        var list = state.items.slice();
+        if (q) {
+          list = list.filter(function (c) {
+            return (c.name && c.name.toLowerCase().indexOf(q) >= 0) ||
+              (c.symbol && c.symbol.toLowerCase().indexOf(q) >= 0) ||
+              (c.id && c.id.toLowerCase().indexOf(q) >= 0);
+          });
+        }
+        var key = state.sortKey;
+        var dir = state.sortDir;
+        list.sort(function (a, b) {
+          var av = a[key], bv = b[key];
+          if (key === 'name' || key === 'symbol') {
+            av = (av || '').toLowerCase();
+            bv = (bv || '').toLowerCase();
+            if (av < bv) return -1 * dir;
+            if (av > bv) return 1 * dir;
+            return 0;
+          }
+          av = av == null ? (dir > 0 ? Infinity : -Infinity) : av;
+          bv = bv == null ? (dir > 0 ? Infinity : -Infinity) : bv;
+          return (av - bv) * dir;
+        });
+        return list;
+      }
+
+      function renderRows() {
+        var rows = $('rows');
+        rows.replaceChildren();
+        var list = filtered();
+        $('count-label').textContent = list.length + ' coins';
+        if (!list.length) {
+          var empty = el('tr', null);
+          var td = el('td', 'px-gutter-md py-gutter-xl font-body text-body-md text-light-secondary text-center');
+          td.colSpan = 9;
+          td.textContent = state.items.length ? 'No coins match your search.' : 'Loading market data…';
+          empty.appendChild(td);
+          rows.appendChild(empty);
+          return;
+        }
+        list.forEach(function (coin) {
+          var tr = el('tr', 'bg-light-surface-container-lowest');
+          tr.id = coin.id || coin.symbol;
+
+          tr.appendChild(el('td', 'px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums', coin.rank != null ? String(coin.rank) : '—'));
+
+          var nameTd = el('td', 'px-gutter-md py-gutter-md');
+          var nameWrap = el('div', 'flex items-center gap-gutter-sm min-w-[160px]');
+          if (coin.image) {
+            var img = el('img', 'w-6 h-6 rounded-full bg-light-surface-container-low');
+            img.src = coin.image;
+            img.alt = '';
+            img.width = 24;
+            img.height = 24;
+            img.loading = 'lazy';
+            nameWrap.appendChild(img);
+          }
+          var texts = el('div', 'flex flex-col');
+          texts.appendChild(el('span', 'font-title text-title-md text-light-on-surface', coin.name));
+          texts.appendChild(el('span', 'font-mono text-mono-sm text-light-on-surface-variant', coin.symbol));
+          nameWrap.appendChild(texts);
+          nameTd.appendChild(nameWrap);
+          tr.appendChild(nameTd);
+
+          tr.appendChild(el('td', 'px-gutter-md py-gutter-md font-mono text-mono-md tabular-nums text-right text-light-on-surface', money(coin.price)));
+          ['change1h', 'change24h', 'change7d'].forEach(function (k) {
+            tr.appendChild(el('td', 'px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-right ' + chClass(coin[k]), pct(coin[k])));
+          });
+          tr.appendChild(el('td', 'px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-right', compact(coin.marketCap)));
+          tr.appendChild(el('td', 'px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums text-right', compact(coin.volume24h)));
+
+          var sparkTd = el('td', 'px-gutter-md py-gutter-sm');
+          sparkTd.appendChild(sparkSvg(coin.sparkline));
+          tr.appendChild(sparkTd);
+
+          rows.appendChild(tr);
+        });
+
+        var hash = (location.hash || '').slice(1);
+        if (hash) {
+          var target = document.getElementById(decodeURIComponent(hash));
+          if (target) target.scrollIntoView({ block: 'center' });
+        }
+      }
+
+      document.querySelectorAll('[data-sort]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-sort');
+          if (state.sortKey === key) state.sortDir *= -1;
+          else { state.sortKey = key; state.sortDir = key === 'name' ? 1 : 1; }
+          if (key === 'change1h' || key === 'change24h' || key === 'change7d' || key === 'price' || key === 'marketCap' || key === 'volume24h') {
+            if (state.sortKey === key && state.sortDir === 1 && key !== 'rank') {
+              /* first click: highest first for market metrics */
+            }
+          }
+          if (key !== 'rank' && key !== 'name' && state.sortDir === 1 && btn.dataset.clicked !== '1') {
+            state.sortDir = -1;
+            btn.dataset.clicked = '1';
+          }
+          renderRows();
+        });
+      });
+
+      $('search').addEventListener('input', function (e) {
+        state.query = e.target.value || '';
+        renderRows();
+      });
+
+      function load() {
+        $('status-text').textContent = 'Updating…';
+        fetch('/api/markets')
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            state.items = data.items || [];
+            renderGlobal(data.global);
+            renderMarquee(state.items);
+            renderRows();
+            var ago = data.updatedAt ? Math.max(0, Math.round((Date.now() - data.updatedAt) / 1000)) : 0;
+            $('status-text').textContent = ago < 60 ? 'just now' : Math.floor(ago / 60) + 'm ago';
+          })
+          .catch(function () {
+            $('status-text').textContent = 'offline';
+            $('rows').replaceChildren();
+            var tr = el('tr');
+            var td = el('td', 'px-gutter-md py-gutter-xl text-center text-light-secondary', 'Could not load market data. Try again shortly.');
+            td.colSpan = 9;
+            tr.appendChild(td);
+            $('rows').appendChild(tr);
+          });
+      }
+
+      load();
+      setInterval(load, 2 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>

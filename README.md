@@ -12,11 +12,12 @@ Prototype for **LOOK**, a crypto intelligence platform. Built from the Master Pr
 ## Architecture
 
 - `public/` — the static home page (served by Workers Assets)
-- `src/index.js` — Worker: handles `GET /api/news` and the 5-minute cron refresh
+- `src/index.js` — Worker: `GET /api/news`, `GET /api/markets`, and the 5-minute cron refresh
 - `src/news.js` — RSS aggregation (images, categories) + optional Groq title/summary rewrite
+- `src/markets.js` — CoinGecko market snapshot (prices, cap, volume, sparklines)
 - `wrangler.jsonc` — config (assets, KV namespace `NEWS_KV`, cron trigger)
 
-The cron job builds the news feed every 5 minutes and stores it in KV; visitors read the stored snapshot.
+Cron refreshes news and markets every 5 minutes into KV; visitors read the stored snapshots.
 
 ## Develop & deploy
 
@@ -41,8 +42,8 @@ Cloudflare dashboard → Workers & Pages → `look` → Settings → Builds → 
 
 ## What's included
 
-- Single page: live crypto news home (top story, filterable card grid with infinite scroll, mobile swipe reel, light/dark theme).
-- Sample price ticker (demo data).
+- Home: live crypto news (top story, filterable card grid, mobile swipe reel, live price marquee).
+- Markets: CoinsCapture-style table (top 100 by market cap, search, sort, 7-day sparklines) via CoinGecko.
 
 ## Brand (from master plan)
 

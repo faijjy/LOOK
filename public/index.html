@@ -105,7 +105,20 @@
     .swipe-bounce { animation: swipe-bounce 1.4s ease-in-out infinite; }
     @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
     .live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .live-dot, .animate-pulse, .swipe-bounce { animation: none; } }
+    .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent); }
+    .marquee-track {
+      display: flex; width: max-content; gap: 0;
+      animation: marquee-scroll 55s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot, .animate-pulse, .swipe-bounce { animation: none; }
+      .marquee-track { animation: none; }
+    }
   </style>
 </head>
 
@@ -144,15 +157,17 @@
           <a href="#defi" data-cat="DeFi" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">DeFi</a>
           <a href="#web3" data-cat="Web3" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">Web3</a>
           <a href="#regulation" data-cat="Regulation" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">Regulation</a>
+          <a href="markets.html" class="py-gutter-xs border-b-2 border-transparent font-label text-label-lg text-light-secondary hover:text-light-on-surface whitespace-nowrap">Markets</a>
         </nav>
       </div>
     </header>
 
-    <!-- Price ticker (sample data) -->
-    <section aria-label="Sample cryptocurrency prices" class="bg-light-surface-container-low border-b border-light-surface-container-high">
-      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
-        <div class="flex items-center justify-between gap-gutter-lg py-gutter-sm overflow-x-auto">
-          <div id="ticker" class="flex items-center gap-gutter-lg"></div>
+    <!-- Live price marquee -->
+    <section aria-label="Live cryptocurrency prices" class="bg-light-surface-container-low border-b border-light-surface-container-high">
+      <div class="flex items-center gap-gutter-md px-gutter-md lg:px-page-margin py-gutter-sm">
+        <a href="markets.html" class="shrink-0 font-label text-label-md text-light-on-surface hover:underline whitespace-nowrap">Markets →</a>
+        <div class="marquee min-w-0 flex-1" id="marquee">
+          <div class="marquee-track" id="ticker" aria-live="off"></div>
         </div>
       </div>
     </section>
@@ -211,7 +226,7 @@
         </div>
         <div class="pt-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
           <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 LookCrypto Media. Article text and images belong to their publishers.</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">Not financial advice. Market prices shown are samples.</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Not financial advice. Prices via CoinGecko.</span>
         </div>
       </div>
     </footer>
@@ -249,10 +264,6 @@
       var CATS = ['Bitcoin', 'Ethereum', 'Altcoins', 'DeFi', 'Regulation', 'Web3', 'Markets'];
       var REFRESH_MS = 5 * 60 * 1000;
       var PAGE = 12;
-      var MARKETS = [
-        ['Bitcoin', 'BTC', '$98,420.50', 2.84], ['Ethereum', 'ETH', '$3,642.10', 1.92], ['Solana', 'SOL', '$218.45', 4.15],
-        ['XRP', 'XRP', '$2.41', -0.62], ['Cardano', 'ADA', '$1.08', 1.44], ['Chainlink', 'LINK', '$26.80', 3.20]
-      ];
       var state = { items: [], cat: 'All', shown: PAGE, rendered: 0, updatedAt: 0, loaded: false, failed: false };
 
       var $ = function (id) { return document.getElementById(id); };
@@ -459,16 +470,63 @@
         appendGrid(gridItems());
       }
 
-      function renderMarkets() {
+      function money(n) {
+        if (n == null || !isFinite(n)) return '—';
+        if (n >= 1000) return '$' + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        if (n >= 1) return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '$' + n.toLocaleString(undefined, { maximumSignificantDigits: 4 });
+      }
+      function tickerChip(coin) {
+        var g = el('a', 'inline-flex items-center gap-gutter-sm whitespace-nowrap px-gutter-md no-underline text-inherit');
+        g.href = 'markets.html#' + encodeURIComponent(coin.id || coin.symbol);
+        g.appendChild(el('span', 'font-mono text-mono-sm font-semibold', coin.symbol));
+        g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums', money(coin.price)));
+        var ch = coin.change24h;
+        if (ch != null) g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + (ch < 0 ? 'text-loss' : 'text-gain'), pct(ch)));
+        return g;
+      }
+      function renderMarquee(items) {
         var tick = $('ticker');
-        MARKETS.forEach(function (m, i) {
-          if (i) { var sep = el('span', 'w-px h-3 bg-light-surface-dim'); sep.setAttribute('aria-hidden', 'true'); tick.appendChild(sep); }
-          var g = el('div', 'flex items-center gap-gutter-sm whitespace-nowrap');
-          g.appendChild(el('span', 'font-mono text-mono-sm', m[1]));
-          g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums', m[2]));
-          g.appendChild(el('span', 'font-mono text-mono-sm tabular-nums ' + (m[3] < 0 ? 'text-loss' : 'text-gain'), pct(m[3])));
-          tick.appendChild(g);
-        });
+        if (!tick) return;
+        tick.replaceChildren();
+        if (!items || !items.length) {
+          tick.appendChild(el('span', 'font-label text-label-md text-light-on-surface-variant px-gutter-md', 'Loading live prices…'));
+          return;
+        }
+        var top = items.slice(0, 25);
+        function fill() {
+          var frag = document.createDocumentFragment();
+          top.forEach(function (c, i) {
+            if (i) {
+              var sep = el('span', 'inline-block w-px h-3 bg-light-surface-dim self-center');
+              sep.setAttribute('aria-hidden', 'true');
+              frag.appendChild(sep);
+            }
+            frag.appendChild(tickerChip(c));
+          });
+          return frag;
+        }
+        // Two identical strips so the CSS loop can scroll -50% seamlessly.
+        var a = el('div', 'inline-flex items-center');
+        a.appendChild(fill());
+        var b = el('div', 'inline-flex items-center');
+        b.appendChild(fill());
+        b.setAttribute('aria-hidden', 'true');
+        tick.appendChild(a);
+        tick.appendChild(b);
+      }
+      function loadMarkets() {
+        renderMarquee([]);
+        fetch('/api/markets')
+          .then(function (r) { if (!r.ok) throw new Error('markets ' + r.status); return r.json(); })
+          .then(function (data) { renderMarquee(data.items || []); })
+          .catch(function () {
+            var tick = $('ticker');
+            if (tick) {
+              tick.replaceChildren();
+              tick.appendChild(el('span', 'font-label text-label-md text-light-on-surface-variant px-gutter-md', 'Prices unavailable'));
+            }
+          });
       }
 
       /* ---------- mobile card feed ---------- */
@@ -700,7 +758,8 @@
       /* ---------- start ---------- */
       state.cat = catFromHash();
       syncThemeIcons();
-      renderMarkets();
+      loadMarkets();
+      setInterval(loadMarkets, 2 * 60 * 1000);
       renderAll();
       load();
       setInterval(load, REFRESH_MS);

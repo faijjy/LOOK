@@ -385,6 +385,28 @@ async function groqRewriteBatch(batch, cfg) {
   }
 }
 
+/** Collect Groq keys from env. Prefer GROQ_API_KEYS (JSON array / newlines / commas).
+ *  Also accepts GROQ_API_KEY and GROQ_API_KEY_2 … GROQ_API_KEY_20.
+ *  Keys from different Groq accounts each have their own free-tier limits. */
+function loadGroqKeys(env) {
+  const out = [];
+  const push = (k) => {
+    const s = String(k || '').trim();
+    if (s && !out.includes(s)) out.push(s);
+  };
+  const raw = env.GROQ_API_KEYS;
+  if (raw) {
+    const text = String(raw).trim();
+    if (text.startsWith('[')) {
+      try { JSON.parse(text).forEach(push); } catch (_) { /* fall through */ }
+    }
+    text.split(/[\n,;]+/).forEach(push);
+  }
+  push(env.GROQ_API_KEY);
+  for (let i = 2; i <= 20; i++) push(env['GROQ_API_KEY_' + i]);
+  return out.filter((k) => k.startsWith('gsk_'));
+}
+
 // Rewrites title + summary via Groq. Images/links stay from the publisher.
 // opts.rewrite=false skips Groq (fast path for visitor requests).
 // editStore = { map: { [articleId]: { title, summary } }, dirty: boolean }
@@ -400,32 +422,53 @@ async function applyGroqEdits(items, env, editStore, opts = {}) {
     return;
   }
 
-  const key = env.GROQ_API_KEY;
-  if (!key) return;
-  const cfg = { key, baseUrl: env.GROQ_BASE_URL || DEFAULT_GROQ_BASE_URL, model: env.GROQ_MODEL || DEFAULT_GROQ_MODEL };
+  const keys = loadGroqKeys(env);
+  if (!keys.length) return;
+  const baseUrl = env.GROQ_BASE_URL || DEFAULT_GROQ_BASE_URL;
+  const model = env.GROQ_MODEL || DEFAULT_GROQ_MODEL;
   const budgetMs = opts.budgetMs || AI_BUDGET_MS_DEFAULT;
+  const alive = keys.map(() => true); // false once a key hits 401/403/429 this run
+  let keyCursor = 0;
+
+  function nextKey() {
+    for (let n = 0; n < keys.length; n++) {
+      const i = (keyCursor + n) % keys.length;
+      if (alive[i]) {
+        keyCursor = (i + 1) % keys.length;
+        return { key: keys[i], index: i };
+      }
+    }
+    return null;
+  }
 
   const todo = items.filter((it) => {
     if (hasGoodEdit(editStore.map[it.id], it.title)) return false;
     const words = (it.body || it.summary || it.title || '').split(/\s+/).length;
     return words >= AI_MIN_BODY_WORDS;
   });
-  // Cap work per run so we stay under Workers subrequest limits and Groq free-tier RPM.
-  const maxBatches = Math.max(1, Math.min(8, Math.ceil(todo.length / AI_BATCH_SIZE)));
+  // More keys → more batches per cron (still capped by Workers subrequests).
+  const maxBatches = Math.max(1, Math.min(4 + keys.length * 3, Math.ceil(todo.length / AI_BATCH_SIZE), 24));
   const batches = [];
   for (let i = 0; i < todo.length && batches.length < maxBatches; i += AI_BATCH_SIZE) {
     batches.push(todo.slice(i, i + AI_BATCH_SIZE));
   }
 
   const startedAt = Date.now();
-  let next = 0;
-  let stop = false;
   let lastError = null;
+  const queue = batches.slice();
+  const workers = Math.min(AI_CONCURRENCY, Math.max(1, keys.length));
+
   async function worker() {
-    while (!stop && next < batches.length && Date.now() - startedAt < budgetMs) {
-      const batch = batches[next++];
+    while (Date.now() - startedAt < budgetMs) {
+      const batch = queue.shift();
+      if (!batch) return;
+      const slot = nextKey();
+      if (!slot) {
+        queue.unshift(batch);
+        return;
+      }
       try {
-        const result = await groqRewriteBatch(batch, cfg);
+        const result = await groqRewriteBatch(batch, { key: slot.key, baseUrl, model });
         for (const it of batch) {
           if (result[it.id]) {
             editStore.map[it.id] = result[it.id];
@@ -434,11 +477,14 @@ async function applyGroqEdits(items, env, editStore, opts = {}) {
         }
       } catch (e) {
         lastError = e.message || String(e);
-        if (e.status === 401 || e.status === 403 || e.status === 429) stop = true;
+        if (e.status === 401 || e.status === 403 || e.status === 429) {
+          alive[slot.index] = false; // this account exhausted for this run
+          queue.push(batch); // retry with another account
+        }
       }
     }
   }
-  await Promise.all(Array.from({ length: AI_CONCURRENCY }, worker));
+  await Promise.all(Array.from({ length: workers }, worker));
   if (lastError) editStore.lastError = String(lastError).slice(0, 160);
 
   for (const it of items) {

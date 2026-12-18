@@ -200,7 +200,6 @@
             <span class="live-dot w-2.5 h-2.5 rounded-full bg-loss" aria-hidden="true"></span>
             Latest News
           </h2>
-          <span class="font-label text-label-sm text-light-on-surface-variant min-h-[14px]" id="grid-count"></span>
         </div>
         <div id="chips" class="flex flex-wrap gap-gutter-sm min-h-[34px]" role="group" aria-label="Filter by category"></div>
 
@@ -412,7 +411,7 @@
           var active = state.cat === c;
           var b = el('button', 'px-gutter-md py-gutter-xs font-label text-label-md rounded-full border transition-colors ' +
             (active ? 'bg-accent-yellow text-on-accent-yellow border-accent-yellow' : 'border-light-surface-dim text-light-on-surface hover:bg-light-surface-container-low'),
-            c + (c === 'All' ? '' : ' ' + counts[c]));
+            c);
           b.type = 'button';
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
           b.addEventListener('click', function () { setCat(c); });
@@ -444,7 +443,6 @@
         $('grid').appendChild(frag);
         state.rendered = end;
         $('more-btn').hidden = end >= items.length;
-        $('grid-count').textContent = items.length ? 'Showing ' + end + ' of ' + items.length + ' stories' : '';
       }
       function renderGrid() {
         var g = $('grid');
@@ -459,7 +457,6 @@
         if (!items.length) {
           g.appendChild(message('No more stories in this category right now.', false));
           $('more-btn').hidden = true;
-          $('grid-count').textContent = '';
           return;
         }
         appendGrid(items);
@@ -695,7 +692,7 @@
         var s = $('status-text');
         if (!state.loaded) { s.textContent = 'Loading…'; return; }
         s.textContent = state.failed && !state.updatedAt ? 'Offline' : 'Updated ' + ago(state.updatedAt);
-        $('top-sub').textContent = state.items.length ? state.items.length + ' stories from ' + Object.keys(state.items.reduce(function (a, i) { a[i.source] = 1; return a; }, {})).length + ' publishers' : 'Auto-updated from publishers';
+        $('top-sub').textContent = 'Auto-updated from publishers';
       }
       function tickTimes() {
         var nodes = document.querySelectorAll('.js-ago');

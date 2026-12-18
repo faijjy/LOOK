@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%272%27 fill=%27%23FAD02C%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-family=%27Georgia,serif%27 font-size=%2722%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%231A1C1D%27%3EL%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#FAD02C" />
+  <meta name="description" content="Press releases and project announcements for the crypto industry." />
+  <title>LookCrypto — PR</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('look-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    var c = function (n) { return 'rgb(var(--c-' + n + ') / <alpha-value>)'; };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent-yellow': '#FAD02C', 'on-accent-yellow': '#1A1C1D',
+            'gain': c('gain'), 'loss': c('loss'), 'rule': c('rule'),
+            'light-secondary': c('secondary'), 'light-surface-dim': c('dim'),
+            'light-surface-container-lowest': c('lowest'), 'light-surface-container-low': c('low'),
+            'light-surface-container': c('container'), 'light-surface-container-high': c('high'),
+            'light-on-surface': c('on-surface'), 'light-on-surface-variant': c('on-variant')
+          },
+          borderRadius: { sm: '2px', DEFAULT: '4px', full: '9999px' },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px',
+            'gutter-lg': '24px', 'gutter-xl': '32px', 'page-margin': '24px'
+          },
+          fontFamily: {
+            display: ['"Source Serif 4"', 'serif'], headline: ['"Source Serif 4"', 'serif'],
+            title: ['"Manrope"', 'sans-serif'], body: ['"Manrope"', 'sans-serif'],
+            label: ['"Manrope"', 'sans-serif'], mono: ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    :root {
+      --c-lowest: 255 255 255; --c-low: 243 243 244; --c-container: 238 238 239; --c-high: 232 232 233; --c-dim: 218 218 219;
+      --c-on-surface: 26 28 29; --c-on-variant: 77 70 51; --c-secondary: 93 94 96;
+      --c-gain: 14 122 77; --c-loss: 186 26 26; --c-rule: 26 28 29; color-scheme: light;
+    }
+    .dark {
+      --c-lowest: 18 19 22; --c-low: 26 28 32; --c-container: 34 37 42; --c-high: 44 48 55; --c-dim: 58 63 71;
+      --c-on-surface: 237 238 240; --c-on-variant: 184 181 168; --c-secondary: 169 172 179;
+      --c-gain: 61 220 151; --c-loss: 255 123 114; --c-rule: 58 63 71; color-scheme: dark;
+    }
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; vertical-align:middle; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  <header class="border-b border-rule bg-light-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container-high gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 bg-accent-yellow text-on-accent-yellow font-display text-headline-sm rounded-sm">L</span>
+          <span class="font-display text-headline-md text-light-on-surface tracking-tight">LookCrypto</span>
+        </a>
+        <button type="button" data-theme-toggle aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 border border-light-surface-container-high rounded-sm text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md theme-icon" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+      <nav aria-label="Primary" class="flex items-center gap-gutter-lg py-gutter-sm overflow-x-auto">
+        <a href="index.html" class="py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">News</a>
+        <a href="markets.html" class="py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">Markets</a>
+        <a href="pr.html" class="py-gutter-xs border-b-2 border-accent-yellow text-light-on-surface font-label text-label-lg whitespace-nowrap">PR</a>
+        <div class="relative group shrink-0">
+          <a href="blog.html" class="inline-flex items-center gap-gutter-xs py-gutter-xs border-b-2 border-transparent text-light-secondary hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+            Blog
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </a>
+          <div class="absolute left-0 top-full z-30 pt-gutter-xs opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
+            <div class="min-w-[200px] border border-light-surface-container-high bg-light-surface-container-lowest shadow-lg rounded-sm py-gutter-xs">
+              <a href="blog.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Blog</a>
+              <a href="sponsored.html" class="block px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Sponsored posts</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm max-w-3xl">
+      <h1 class="font-headline text-headline-lg text-light-on-surface">PR</h1>
+      <p class="font-body text-body-md text-light-secondary">Press releases and project announcements for the crypto industry.</p>
+    </div>
+        <section class="max-w-3xl flex flex-col gap-gutter-md border border-light-surface-container-high rounded-sm p-gutter-lg bg-light-surface-container-low">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Press &amp; announcements</h2>
+      <p class="font-body text-body-md text-light-secondary">Submit press releases and project announcements for review. This section is ready for your PR feed — content coming soon.</p>
+      <p class="font-label text-label-md text-light-on-surface-variant">Want coverage? Reach out with your release and assets.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-rule bg-light-surface-container-low mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+      <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 LookCrypto Media</span>
+      <nav class="flex flex-wrap gap-gutter-lg">
+        <a href="index.html" class="font-label text-label-md text-light-on-surface hover:underline">News</a>
+        <a href="markets.html" class="font-label text-label-md text-light-on-surface hover:underline">Markets</a>
+        <a href="pr.html" class="font-label text-label-md text-light-on-surface hover:underline">PR</a>
+        <a href="blog.html" class="font-label text-label-md text-light-on-surface hover:underline">Blog</a>
+        <a href="sponsored.html" class="font-label text-label-md text-light-on-surface hover:underline">Sponsored</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function applyThemeIcons() {
+        var dark = document.documentElement.classList.contains('dark');
+        document.querySelectorAll('.theme-icon').forEach(function (i) {
+          i.textContent = dark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('look-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+          } catch (e) {}
+          applyThemeIcons();
+        });
+      });
+      applyThemeIcons();
+    })();
+  </script>
+</body>
+</html>
